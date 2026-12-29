@@ -1,0 +1,357 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>5つの研究で、何を記録すれば正しく判断できるか</title>
+<style>
+:root{--fg:#182e37;--dim:#46606a;--accent:#00685b;--line:#cddbd9;--light:#e6f2ed;--base:#fafbf8}
+*{box-sizing:border-box}body{margin:0;background:var(--base);color:var(--fg);font-family:"Yu Gothic UI","Hiragino Sans","Noto Sans CJK JP",sans-serif;font-size:16px;line-height:1.85;overflow-wrap:anywhere}
+main{max-width:925px;margin:auto;padding:38px 34px 70px}p{margin:.75em 0}h1,h2,h3{line-height:1.45;letter-spacing:.01em;margin:.5em 0 .6em}h1{font-family:"Yu Mincho",serif;font-size:clamp(29px,5vw,45px);font-weight:700}h2{font-size:26px;margin-top:1.9em}h3{font-size:21px}a{color:var(--accent);text-underline-offset:4px}.topline,.index{color:var(--accent);font-size:14px;font-weight:700;letter-spacing:.06em}.topline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-bottom:2px solid var(--accent);padding-bottom:13px;margin-bottom:28px}.intro{font-size:18px}.statement{background:var(--light);border-left:4px solid var(--accent);padding:18px 24px;margin:22px 0}.math{font-family:Georgia,serif;font-size:clamp(19px,3vw,26px);line-height:1.5;margin:12px auto;text-align:center}.math i{font-family:serif}.statement p:first-child{margin-top:0}.statement p:last-child{margin-bottom:0}small,.sources,.meta{font-size:14px;color:var(--dim)}nav{display:flex;gap:8px 20px;flex-wrap:wrap;font-size:14px;margin:24px 0}article{border-top:1px solid var(--line);padding:26px 0 10px;scroll-margin:15px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.65;margin:20px 0}th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--light)}td:last-child{font-variant-numeric:tabular-nums}details{background:white;border:1px solid var(--line);border-radius:6px;margin:8px 0}summary{color:var(--accent);font-size:14px;cursor:pointer;padding:11px 14px}code,pre{font-family:Consolas,"Cascadia Mono","Yu Gothic UI",monospace;font-size:14px}pre{margin:0;border-top:1px solid var(--line);white-space:pre-wrap;word-break:break-word;line-height:1.6;padding:16px}strong{color:#004c43}.note{border-left:3px solid #9b5e2d;padding-left:17px;font-size:15px}.flow{font-size:14px;line-height:1.65;word-break:break-word}footer{margin-top:28px;border-top:1px solid var(--line);padding-top:15px}
+@media(max-width:560px){main{padding:24px 17px 55px}body{font-size:15px}.statement{padding:14px}.intro{font-size:16px}th,td{padding:8px 5px}table,code,pre{font-size:13px}h2{font-size:22px}h3{font-size:18px}}
+@media print{body{background:white;font-size:10pt}main{padding:0}nav,details{display:none}h2,h3,article .index{break-after:avoid}article,table{break-inside:avoid}.topline{margin-bottom:16px}}
+</style><main><header><div class="topline"><span>独立形式化と比較　／　2026.12.29</span><span>Lean 4.13.0　検証済み</span></div>
+<h1>何を記録すれば、<br>正しい判断ができるか</h1>
+<p class="intro">5つの研究で、記録から決められることの境界を同じ定理から導けました。各研究の定義は独立のままです。共通定理に何を代入したか、どこで固有の証明が要るかを追います。</p></header>
+<nav><a href="#common">共通定理</a><a href="#p1">SIE</a><a href="#p2">NL-SIE</a><a href="#p3">Aion-Kairos</a><a href="#p4">Shanti</a><a href="#p5">Epistemic</a><a href="#bridge">定理の転用</a><a href="#audit">検証</a></nav>
+<h2 id="common">一つの記録、複数の候補</h2>
+<p>状態 <i>x</i> から記録 <i>r</i> を作り、記録だけを使って手 <i>a</i> を選びます。状態によって正しい手は複数あっても構いません。例えば、どちらか一方のゲートを反転すればよい場合です。</p>
+<section class="statement"><p><strong>すべての状態で成功する方針が存在する必要十分条件は、同じ記録を返す候補すべてに共通する成功手が、記録ごとに少なくとも一つあることです。</strong></p>
+<div class="math">∃ d　∀ x　OK(x, d(R(x)))<br>⇕<br>∀ r　∃ a　∀ x　(R(x) = r ⇒ OK(x, a))</div><p>R は記録を作る関数、d は記録から手を選ぶ関数です。状態ごとに好きな手を後から選ぶことはできません。</p></section>
+<p>方針があれば、同じ記録に対して同じ手が使えます。逆に、各記録に共通の手があれば、それを一つずつ選んで方針を作れます。一般の存在証明には選択公理を使います。ここから学習手順や計算時間は出てきません。</p>
+<p>正答が一つだけなら、<strong>記録が同じ二つの状態で、必要な答えが異なるか</strong>を調べれば足ります。答えが複数なら、候補を二つずつ比べるだけでは不十分です。例えば、成功手の集合が {A,B}、{B,C}、{A,C} の場合、どの二集合にも共通の手がありますが、三集合に共通の手はありません。</p>
+<details><summary>証明を読む　<code>Common.lean　criterion</code></summary><pre>theorem criterion (read : S → R) (ok : S → A → Prop) :
+    Solves read ok ↔ Shared read ok := by
+  constructor
+  · rintro ⟨d, h⟩ r
+    refine ⟨d r, ?_⟩
+    rintro x rfl
+    exact h x
+  · intro h
+    obtain ⟨d, hd⟩ := Classical.axiomOfChoice h
+    exact ⟨d, fun x =&gt; hd (read x) x rfl⟩</pre></details><details><summary>証明を読む　<code>Common.lean　factor</code></summary><pre>theorem factor [Nonempty A] (read : S → R) (target : S → A) :
+    Recovers read target ↔ Separates read target := by
+  unfold Recovers
+  rw [criterion]
+  constructor
+  · intro h x y same
+    obtain ⟨a, ha⟩ := h (read y)
+    exact (ha x same).symm.trans (ha y rfl)
+  · intro h r
+    by_cases hr : ∃ x, read x = r
+    · obtain ⟨x, hx⟩ := hr
+      exact ⟨target x, fun y hy =&gt; h x y (hx.trans hy.symm)⟩
+    · obtain ⟨a⟩ := ‹Nonempty A›
+      exact ⟨a, fun y hy =&gt; (hr ⟨y, hy⟩).elim⟩</pre></details><details><summary>証明を読む　<code>Common.lean　pairwise_is_not_global</code></summary><pre>theorem pairwise_is_not_global :
+    (∀ i j : Fin 3, ∃ a : Fin 3, a ≠ i ∧ a ≠ j) ∧
+    ¬ Solves (fun _ : Fin 3 =&gt; ()) (fun i a =&gt; a ≠ i) := by
+  constructor
+  · intro i j
+    by_cases a : (0 : Fin 3) ≠ i ∧ (0 : Fin 3) ≠ j
+    · exact ⟨0, a⟩
+    by_cases b : (1 : Fin 3) ≠ i ∧ (1 : Fin 3) ≠ j
+    · exact ⟨1, b⟩
+    exact ⟨2, by omega, by omega⟩
+  · rintro ⟨f,h⟩
+    exact h (f ()) rfl</pre></details><p class="meta">この出発点は、NL-SIE の機能圧縮で述べた十分性条件と前回の Choice.solves_iff_common です。今回は追加観測、有限記号数、適応的な再質問に関する系を証明し、5研究へ適用しました。</p>
+<h2>それぞれで何が決まるか</h2><article id="p1"><div class="index">01　SIE</div><h3>探索を止める判断と、次の一手の判断は分かれる</h3>
+<p>候補が毎回一つ以上あるとします。全候補の学習補正前の基準点が閾値未満かどうかだけを記録します。停止までの連続回数を p とし、開始時の低迷回数が既知なら、この記録列から期間内に飽和停止するかが決まります。</p>
+<p><strong>任意の将来について正確に判断するための最小記号数は p 個です。</strong> 未停止の回数は 0 から p−1 まで。二つの異なる回数から、片方だけがちょうど止まる長さの低迷列を作れます。</p>
+<p>p が2以上で最初の低迷が起きたとき、新規性があり制約を満たす候補があれば実行し、なければ保留します。低迷の記録一つからこの区別はできません。p が1なら猶予自体がありません。選んだ手が後の候補を変える場合、将来の低迷列まで同じとは仮定できません。</p><details><summary>証明を読む　<code>Compare.lean　threshold</code></summary><pre>theorem threshold (p : Nat) (hp : 0 &lt; p) :
+    Recovers Record.below (step p 0) ↔ p = 1 := by
+  constructor
+  · intro h
+    by_cases h&#x27; : 2 ≤ p
+    · exact (decision_needs_more h&#x27; h).elim
+    · omega
+  · rintro rfl
+    exact ⟨fun low =&gt; if low then .stop else .execute, fun r =&gt; (immediate r).symm⟩</pre></details><details><summary>証明を読む　<code>Compare.lean　minimum</code></summary><pre>theorem minimum (p : Nat) :
+    (∃ enc : Fin p → Fin p, Recovers enc (future p)) ∧
+    (∀ n (enc : Fin p → Fin n), Recovers enc (future p) → p ≤ n) := by
+  refine ⟨⟨id, future p, fun _ =&gt; rfl⟩, ?_⟩
+  intro n enc sol
+  apply distinct_bound (fun k : Fin p =&gt; k) _ sol
+  intro i j e
+  exact Fin.ext ((low_is_minimal i.isLt j.isLt).mp (congrFun e))</pre></details><details><summary>証明を読む　<code>SIE.lean　low_is_minimal</code></summary><pre>theorem low_is_minimal {p k l : Nat} (hk : k &lt; p) (hl : l &lt; p) :
+    (∀ bs : List Bool, saturates p k bs = saturates p l bs) ↔ k = l := by
+  constructor
+  · intro h
+    have h₁ : saturates p l (List.replicate (p - k) true) = true := by
+      rw [← h, low_run]
+      omega
+    have h₂ : saturates p k (List.replicate (p - l) true) = true := by
+      rw [h, low_run]
+      omega
+    rw [low_run] at h₁ h₂
+    omega
+  · intro h bs
+    rw [h]</pre></details><p class="sources">出典　<a href="https://github.com/boijaaa/Structural-Intervention-Engine/blob/main/sie/sesm.py">候補評価と停止 ↗</a></p></article><article id="p2"><div class="index">02　NL-SIE</div><h3>同じ回路でも、記憶の最小量は目的で変わる</h3>
+<p>どの入力を問われるか分からない段階で、480回路の一つを記号に変えます。通常の入出力表があれば、外部の入力を一つ反転した結果は表から読めます。内部のゲートがどうつながっているかは表だけでは分かりません。</p>
+<table><thead><tr><th>必ず正しく返したいもの</th><th>最小記号数</th></tr></thead><tbody>
+<tr><td>外部入力の有効な一手、または「なし」</td><td>65</td></tr>
+<tr><td>通常の出力</td><td>68</td></tr>
+<tr><td>内部の一手で反転できるか</td><td>109</td></tr>
+<tr><td>通常出力と内部反転の可否</td><td>264</td></tr>
+<tr><td>通常出力と内部2ゲートそれぞれの効果</td><td>408</td></tr></tbody></table>
+<p>65記号の条件では現在の出力と反対の目標値、入力、記号を読み出し側に渡します。複数の成功手のどれか一つでよく、操作不能なら「なし」が正解です。出力表が異なる二回路でも、同じ手がすべての共通の問いで成功すればまとめられます。65も68も固定長なら7ビットです。</p>
+<p>証明では65記号で働く方針を検査し、さらに、どの二つも同じ記号にできない65回路を示しました。有限な証明書の検査に限り <code>native_decide</code> を使います。</p><details><summary>証明を読む　<code>NLSIE.lean　external_sufficient</code></summary><pre>theorem external_sufficient (f : Table) (x : Input) (t : Bool) :
+    permits f x t (choose f x t) = true := by
+  unfold choose
+  dsimp
+  split
+  · next h =&gt; simp [permits, h]
+  · split
+    · next h =&gt; simp [permits, h]
+    · split
+      · next h =&gt; simp [permits, h]
+      · split
+        · next h =&gt; simp [permits, h, show (3 : Move).val &lt; 4 by decide]; exact Or.inr (beq_iff_eq.mp h)
+        · next h0 h1 h2 h3 =&gt; simp [permits, h0,h1,h2,h3, show ¬ (4 : Move).val &lt; 4 by decide]</pre></details><details><summary>証明を読む　<code>Capacity.lean　minimum_action</code></summary><pre>theorem minimum_action : Exact 65 correct := by
+  refine ⟨⟨code,decode,decode_valid⟩,?_⟩
+  intro k enc h
+  apply symbol_bound rep _ h
+  intro i j p hi hj
+  exact exclude_valid i j (p (test i j).1 (test i j).2) (hi _ _) (hj _ _)</pre></details><details><summary>証明を読む　<code>Common.lean　symbol_bound</code></summary><pre>theorem symbol_bound {m n : Nat} {ok : S → A → Prop} {read : S → Fin n}
+    (examples : Fin m → S)
+    (excl : ∀ i j a, ok (examples i) a → ok (examples j) a → i = j)
+    (h : Solves read ok) : m ≤ n := by
+  apply fin_bound (fun i =&gt; read (examples i))
+  intro i j same
+  obtain ⟨a, ha⟩ := (criterion read ok).mp h (read (examples j))
+  exact excl i j a (ha _ same) (ha _ rfl)</pre></details><p class="sources">出典　<a href="https://github.com/boijaaa/nonlinear-structural-intervention-engine/blob/main/experiments/functional_compression/README.md">機能圧縮 ↗</a>　<a href="https://github.com/boijaaa/nonlinear-structural-intervention-engine/blob/main/experiments/functional_compression/internal_interventions.md">内部介入 ↗</a></p></article><article id="p3"><div class="index">03　Aion-Kairos</div><h3>一問で気づける誤りと、何度聞いても見えない違い</h3>
+<p><strong>回路1と25。</strong> 既存ログの最初の6問と後半10問では答えがすべて一致します。この二候補に限れば、0始まりの質問28〜31のいずれか一つを加える必要があり、どれでも十分です。</p>
+<p><strong>回路2と4。</strong> 通常の32問すべてで答えが一致します。それでも入力0100では、回路2には第1ゲートだけ、回路4には第2ゲートだけが効きます。過去の返答に応じて次の質問を変えても、同じ32問の範囲なら任意の有限手数で履歴は一致します。ゲート別の効果という新しい種類の問いが必要です。</p><details><summary>証明を読む　<code>Compare.lean　exact_repair</code></summary><pre>theorem exact_repair (q : Question) :
+    Recovers (fun b =&gt; (past b, askOne q b)) id ↔ 28 ≤ q.val := by
+  rw [extra_iff]
+  constructor
+  · intro h
+    exact (four_questions q).mp (h true false blind (by decide))
+  · intro h x y _ ne
+    have split := (four_questions q).mpr h
+    cases x &lt;;&gt; cases y
+    · exact (ne rfl).elim
+    · exact Ne.symm split
+    · exact split
+    · exact (ne rfl).elim</pre></details><details><summary>証明を読む　<code>Compare.lean　adaptive_limit</code></summary><pre>theorem adaptive_limit (ask : List (Question × Bool) → Question) (n : Nat) :
+    ¬ Recovers (fun c =&gt; transcript tell ask c n) (fun c =&gt; changed c false) := by
+  apply no_adaptive_rescue always_same
+  rw [reverse_choice.1, reverse_choice.2.2.1]
+  decide</pre></details><details><summary>証明を読む　<code>Common.lean　repeated</code></summary><pre>theorem repeated {ans : S → Q → R} {x y : S} (same : ∀ q, ans x q = ans y q)
+    (ask : List (Q × R) → Q) (n : Nat) :
+    transcript ans ask x n = transcript ans ask y n := by
+  induction n with
+  | zero =&gt; rfl
+  | succ n ih =&gt; simp only [transcript, ih, same]</pre></details><p class="sources">出典　<a href="https://github.com/boijaaa/Aion-Kairos/blob/main/v0.6/questions/README.md">再質問の実験 ↗</a>　<a href="https://github.com/boijaaa/Aion-Kairos/blob/main/experiments/three-abilities/circuit.py">回路データ ↗</a></p></article><article id="p4"><div class="index">04　Shanti　／　Yada-Relay</div><h3>実演は5例で足り、適応的に選んでも4例では足りない</h3>
+<p>各回に8ビットの記号と13点の環を指定し、同じ未知の機械から一歩後の記号と環を受け取ります。対象は元の規則表と、出力の各桁に18通りの特徴を選ぶ機械全体。配線のヒントはなく、応答は正確とします。</p>
+<p><strong>上限。</strong> 元の設計例 00、55、66、78、80（16進数）の5記号は18候補をすべて区別します。13点の環には8種類の局所配置がすべて現れます。受け手が手本と完全に一致すれば変換が一意に決まり、これを各世代で満たせば、教え手が去った後も同じ変換が続きます。誤った規則もそのまま残ります。</p>
+<p><strong>下限。</strong> 出力の1桁だけを18通りに変えた機械を考えます。応答は21ビットありますが、この18台を区別する情報は1回につき最大1ビットです。4回では、前の返答から次の入力を選んでも履歴は最大16通り。18台すべては区別できません。</p>
+<p class="note">5例は設計された実演による最悪時の最小値です。任意の5例で足りることや、学習器がその5例を自力で発見することは仮定していません。</p><details><summary>証明を読む　<code>RelayBound.lean　exact_minimum</code></summary><pre>theorem exact_minimum :
+    (∃ ask : Policy, Common.Recovers (logbook ask 5) id) ∧
+    (∀ ask : Policy, ∀ n, Common.Recovers (logbook ask n) id → 5 ≤ n) :=
+  ⟨⟨_, compact5_recovers 0 (fun _ =&gt; false) (fun _ =&gt; 0)⟩, adaptive_lower⟩</pre></details><details><summary>証明を読む　<code>RelayBound.lean　adaptive_lower</code></summary><pre>theorem adaptive_lower (ask : Policy) (n : Nat)
+    (h : Common.Recovers (logbook ask n) id) : 5 ≤ n := by
+  have recover : Common.Recovers (fun f =&gt; compressed ask f n) family := by
+    apply (Common.factor _ _).mpr
+    intro f g same
+    exact (Common.factor _ _).mp h _ _ (same_history ask f g n same)
+  have bound : 18 ≤ 2^n :=
+    Common.distinct_bound (fun i : Fin 18 =&gt; i) family_injective recover
+  apply Classical.byContradiction
+  intro lt
+  have top : 2^n ≤ 2^4 := Nat.pow_le_pow_right (by decide) (by omega)
+  omega</pre></details><details><summary>証明を読む　<code>Shanti.lean　relay_complete_iff</code></summary><pre>theorem relay_complete_iff (line : Nat → Machine) (n : Nat) (h : Chain line n) :
+    Complete (line n) ↔ Complete (line 0) := by rw [relay_exact line n h]</pre></details><p class="sources">出典　<a href="https://github.com/boijaaa/shanti-shanti-shanti/blob/main/experiments/yada/Yada-Relay/README.md">Yada-Relay ↗</a>　<a href="https://github.com/boijaaa/shanti-shanti-shanti/blob/main/experiments/yada/Yada-Relay/relay.rs">応答の定義 ↗</a></p></article><article id="p5"><div class="index">05　Epistemic Exoskeleton</div><h3>必要な演算が分かっても、正解の規則は決まらない</h3>
+<p>AND・ORと定数の式に、同じ単項演算を1種類だけ追加します。異なる2本の線のXORを全入力で表せる必要十分条件は、その単項演算がNOTであることです。式の深さは任意です。</p>
+<p>seed 192では初期32例のうち入力44と108の2例から、否定が必要だと分かります。それでもXORとNANDは32例すべてで一致します。二候補を分ける追加の質問は、下位から0始まりで第5・第6ビットが両方0の入力です。例えば131です。実験に残った全候補を一問で識別できるとは限りません。</p><details><summary>証明を読む　<code>Epistemic.lean　xor_iff_not</code></summary><pre>theorem xor_iff_not (a b : Fin n) (ne : a ≠ b) (u : Bool → Bool) :
+    (∃ e : Expr n, ∀ x, eval u x e = parityOf a b x) ↔
+    (u false = true ∧ u true = false) := by
+  constructor
+  · rintro ⟨e, h⟩
+    let x : Sample n := fun i =&gt; decide (a = i)
+    let y : Sample n := fun _ =&gt; true
+    have xy : Below x y := fun _ _ =&gt; rfl
+    apply forced_not (e := e) xy
+    · simp [h, parityOf, x, ne]
+    · simp [h, parityOf, y]
+  · rintro ⟨hf, ht⟩
+    refine ⟨xorExpr a b, ?_⟩
+    intro x
+    unfold xorExpr parityOf
+    simp only [eval]
+    cases x a &lt;;&gt; cases x b &lt;;&gt; simp [hf, ht]</pre></details><details><summary>証明を読む　<code>Epistemic.lean　seed192_requires_not</code></summary><pre>theorem seed192_requires_not (r : Rival) (u : Bool → Bool) (e : Expr 8)
+    (fit : ∀ k ∈ seed192, eval u (row k) e = label r k) :
+    u false = true ∧ u true = false := by
+  have xy : Below (row 44) (row 108) := by unfold Below; decide
+  apply forced_not (e := e) xy
+  · rw [fit 44 (by decide)]
+    cases r &lt;;&gt; decide
+  · rw [fit 108 (by decide)]
+    cases r &lt;;&gt; decide</pre></details><details><summary>証明を読む　<code>Compare.lean　exact_repair</code></summary><pre>theorem exact_repair (k : Nat) :
+    Recovers (fun r =&gt; (record r, label r k)) label ↔
+      row k 5 = false ∧ row k 6 = false := by
+  rw [extra_iff, ← distinguishes_iff]
+  constructor
+  · intro h
+    exact h .parity .nandRule same_record (fun eq =&gt; different_target (congrFun eq 131))
+  · intro diff x y _ ne
+    cases x &lt;;&gt; cases y
+    · exact (ne rfl).elim
+    · exact diff
+    · exact Ne.symm diff
+    · exact (ne rfl).elim</pre></details><p class="sources">出典　<a href="https://github.com/boijaaa/Epistemic-Exoskeleton/blob/main/experiments/v03_operator_synthesis/README.md">演算子の生成 ↗</a></p></article><h2 id="bridge">定理を移せる範囲</h2>
+<p>Aion-KairosとNL-SIEは、回路を別々に実装しました。回路番号、入力、内部操作をそろえると、通常の答えと内部2ゲートを反転した後の答えがすべて一致することを証明しました。</p>
+<p>さらに、NL-SIEの通常回路をEpistemicの式に翻訳して、すべての入力で出力が保存されることを証明しました。このため、Epistemicの単調性定理がそのまま使えます。入力の一部を0から1に上げても、通常出力が1から0に下がることはありません。</p>
+<table><tr><th>回路2</th><th>入力0100</th><th>入力1100</th></tr><tr><td>通常出力</td><td>0</td><td>1</td></tr><tr><td>第1ゲート反転後</td><td>1</td><td>0</td></tr></table>
+<p>第1ゲートの反転を許すと同じ単調性は崩れます。上の行と下の行の差が、転用するための前提を示します。</p><details><summary>証明を読む　<code>Transport.lean　same_circuit</code></summary><pre>theorem same_circuit (c : Circuit) (x : Input) (k : Fin 3) :
+    AionKairos.MixedReference.output c.val x.val k.val = run c x k := by
+  have lt : c.val / 80 &lt; 6 := by omega
+  unfold AionKairos.MixedReference.output
+  rw [Nat.mod_eq_of_lt lt]
+  rfl</pre></details><details><summary>証明を読む　<code>Transport.lean　faithful</code></summary><pre>theorem faithful (c : Circuit) (x : Input) :
+    eval id (sample x) (translate c) = table c x := by
+  have eq : ∀ b : Bool, (b != false) = b := by decide
+  simp only [translate,eval_op,eval_wire,table,run,show ((0 : Fin 3).val == 1) = false by decide,
+    show ((0 : Fin 3).val == 2) = false by decide,eq]
+  rfl</pre></details><details><summary>証明を読む　<code>Transport.lean　monotone_table</code></summary><pre>theorem monotone_table (c : Circuit) (x y : Input) (h : Below (sample x) (sample y)) :
+    table c x = true → table c y = true := by
+  rw [← faithful, ← faithful]
+  exact monotone (u := id) (fun h =&gt; (Bool.false_ne_true h).elim) h (translate c)</pre></details><details><summary>証明を読む　<code>Transport.lean　intervention_boundary</code></summary><pre>theorem intervention_boundary :
+    Below (sample 4) (sample 12) ∧ run 2 4 1 = true ∧ run 2 12 1 = false := by
+  unfold Below
+  decide</pre></details><h2>共通定理だけで決まらないこと</h2>
+<p>情報だけを考えるなら、入力を丸ごと残せばXORの答えは決まります。読み出しを単調な関数に制限すると、同じ完全な入力を与えてもXORは表せません。記録を増やすことと、使える演算を増やすことを区別する必要があります。</p>
+<p>単調な読み出しの存在条件も別に証明しました。<strong>真と答えるべき記録から上に進んだ先に、偽と答えるべき記録が存在しないこと</strong>が条件です。許される比較が記録の一致だけなら、二値の共通定理に戻ります。</p><details><summary>証明を読む　<code>Order.lean　separator</code></summary><pre>theorem separator (le : R → R → Prop) (refl : ∀ r, le r r)
+    (trans : ∀ a b c, le a b → le b c → le a c)
+    (read : S → R) (goal : S → Bool) :
+    Realizes le read goal ↔
+    ∀ x y, le (read x) (read y) → goal x = true → goal y = true := by
+  constructor
+  · rintro ⟨f,up,ok⟩ x y h
+    rw [← ok x, ← ok y]
+    exact up _ _ h
+  · intro pairs
+    letI := Classical.propDecidable
+    let pos := fun r =&gt; ∃ x, goal x = true ∧ le (read x) r
+    refine ⟨fun r =&gt; decide (pos r), ?_, ?_⟩
+    · intro a b ab ha
+      obtain ⟨x,hx,xa⟩ := of_decide_eq_true ha
+      exact decide_eq_true ⟨x,hx,trans _ _ _ xa ab⟩
+    · intro x
+      apply Bool.eq_iff_iff.mpr
+      simp only [decide_eq_true_eq]
+      constructor
+      · rintro ⟨y,gy,rel⟩
+        exact pairs y x rel gy
+      · exact fun h =&gt; ⟨x,h,refl _⟩</pre></details><details><summary>証明を読む　<code>Order.lean　equality_case</code></summary><pre>theorem equality_case (read : S → R) (goal : S → Bool) :
+    Realizes Eq read goal ↔ Common.Recovers read goal := by
+  rw [separator Eq (fun _ =&gt; rfl) (fun _ _ _ =&gt; Eq.trans), Common.factor]
+  constructor
+  · intro h x y e
+    exact Bool.eq_iff_iff.mpr ⟨h _ _ e,h _ _ e.symm⟩
+  · intro h x y e
+    rw [h x y e]
+    exact id</pre></details><details><summary>証明を読む　<code>Order.lean　information_vs_order</code></summary><pre>theorem information_vs_order :
+    Realizes Eq (id : Sample 8 → Sample 8) (parityOf 3 2) ∧
+    ¬ Realizes Below (id : Sample 8 → Sample 8) (parityOf 3 2) := by
+  constructor
+  · exact (equality_case _ _).mpr ⟨parityOf 3 2, fun _ =&gt; rfl⟩
+  · intro h
+    have up := (separator (@Below 8) (fun _ _ a =&gt; a)
+      (fun _ _ _ h₁ h₂ i hi =&gt; h₂ i (h₁ i hi)) _ _).mp h
+    have z := up (row 39) (row 63) seed4.1 seed4.2.1
+    exact Bool.false_ne_true (seed4.2.2.symm.trans z)</pre></details><h2 id="audit">検査方法と限界</h2>
+<p>各研究は標準ライブラリだけを読み込み、別々の空フォルダーで検査しました。比較用ファイルでは、Leanが検査した証明項の依存先を調べています。次の一覧は実際の検査ログから抜粋しました。矢印は左側の証明が右側を直接参照したことを示します。</p><details><summary>証明の依存経路　13件</summary><pre class="flow">Compare.Exploration.stop_from_bits → Common.factor → Common.criterion
+
+Compare.Exploration.minimum → Common.distinct_bound → Common.symbol_bound → Common.criterion
+
+Compare.Circuit.external → Common.criterion
+
+Compare.Circuit.internal → Common.collision → Common.clash → Common.criterion
+
+Capacity.minimum_action → Common.symbol_bound → Common.criterion
+
+Compare.Questions.exact_repair → Common.extra_iff → Common.factor → Common.criterion
+
+Compare.Questions.adaptive_limit → Common.no_adaptive_rescue → Common.collision → Common.clash → Common.criterion
+
+RelayBound.exact_minimum → RelayBound.compact5_recovers → Common.factor → Common.criterion
+
+RelayBound.exact_minimum → RelayBound.adaptive_lower → Common.distinct_bound → Common.symbol_bound → Common.criterion
+
+Compare.Learning.exact_repair → Common.extra_iff → Common.factor → Common.criterion
+
+Compare.Learning.missing → Common.collision → Common.clash → Common.criterion
+
+Transport.no_xor → Transport.monotone_table → Epistemic.monotone
+
+Ordered.cannot_compute → Ordered.information_vs_order → Ordered.separator</pre></details><p>130件は、旧ファイルの証明と補題を含むソース中の定理宣言数です。未証明の穴と独自公理はありません。共通定理は選択公理を使います。NL-SIEの記号数を検査する補足ファイルだけは <code>Lean.ofReduceBool</code> を使い、コンパイラと実行系も信頼範囲に含めます。Pythonでも回路と証明書を別に照合しました。</p>
+<p>同じ定理を使ったことは、5研究の全体が論理的に同値であることを意味しません。今回は記録から判断する法則を中心に選びました。実装全体、発見過程、訓練成績や実世界での効果は証明の対象外です。</p>
+<details><summary>検証ログ全文</summary><pre>Lean (version 4.13.0, x86_64-unknown-linux-gnu, commit 6d22e0e5cc5a, Release)
+PASS SIE isolated theorem commands 9
+PASS NLSIE isolated theorem commands 6
+PASS AionKairos isolated theorem commands 30
+PASS Shanti isolated theorem commands 13
+&#x27;Shanti.full_cover&#x27; depends on axioms: [propext]
+&#x27;Shanti.distinct_columns&#x27; depends on axioms: [propext, Quot.sound]
+&#x27;Shanti.compact5_exact&#x27; depends on axioms: [propext, Quot.sound]
+&#x27;Shanti.relay_exact&#x27; depends on axioms: [propext, Quot.sound]
+&#x27;Shanti.relay_complete_iff&#x27; depends on axioms: [propext, Quot.sound]
+&#x27;Shanti.replay_not_complete&#x27; depends on axioms: [propext, Quot.sound]
+&#x27;Shanti.fixed_result_fails&#x27; depends on axioms: [propext]
+PASS Epistemic isolated theorem commands 13
+&#x27;Epistemic.monotone&#x27; depends on axioms: [propext]
+&#x27;Epistemic.forced_not&#x27; depends on axioms: [propext]
+&#x27;Epistemic.xor_iff_not&#x27; depends on axioms: [propext]
+&#x27;Epistemic.seed4&#x27; depends on axioms: [propext]
+&#x27;Epistemic.seed192_requires_not&#x27; depends on axioms: [propext, Quot.sound]
+&#x27;Epistemic.cannot_predict&#x27; depends on axioms: [propext]
+&#x27;Epistemic.one_extra&#x27; depends on axioms: [propext]
+&#x27;Epistemic.distinguishes_iff&#x27; depends on axioms: [propext]
+PASS Common module theorem commands 12
+PASS Cert module theorem commands 0
+PASS RelayBound module theorem commands 10
+&#x27;RelayBound.family_separates&#x27; depends on axioms: [propext, Quot.sound]
+&#x27;RelayBound.same_history&#x27; depends on axioms: [propext, Quot.sound]
+&#x27;RelayBound.adaptive_lower&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;RelayBound.compact5_recovers&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;RelayBound.exact_minimum&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Transport module theorem commands 10
+PASS Order module theorem commands 4
+PASS Capacity module theorem commands 8
+&#x27;Capacity.minimum_action&#x27; depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+&#x27;Capacity.minimum_normal&#x27; depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+&#x27;Capacity.minimum_possible&#x27; depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+&#x27;Capacity.minimum_paired&#x27; depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+&#x27;Capacity.minimum_both&#x27; depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+PASS Compare module theorem commands 15
+PASS Audit module theorem commands 0
+PASS Compare.Exploration.stop_from_bits -&gt; Common.factor -&gt; Common.criterion
+PASS Compare.Exploration.minimum -&gt; Common.distinct_bound -&gt; Common.symbol_bound -&gt; Common.criterion
+PASS Compare.Circuit.external -&gt; Common.criterion
+PASS Compare.Circuit.internal -&gt; Common.collision -&gt; Common.clash -&gt; Common.criterion
+PASS Capacity.minimum_action -&gt; Common.symbol_bound -&gt; Common.criterion
+PASS Compare.Questions.exact_repair -&gt; Common.extra_iff -&gt; Common.factor -&gt; Common.criterion
+PASS Compare.Questions.adaptive_limit -&gt; Common.no_adaptive_rescue -&gt; Common.collision -&gt; Common.clash -&gt; Common.criterion
+PASS RelayBound.exact_minimum -&gt; RelayBound.compact5_recovers -&gt; Common.factor -&gt; Common.criterion
+PASS RelayBound.exact_minimum -&gt; RelayBound.adaptive_lower -&gt; Common.distinct_bound -&gt; Common.symbol_bound -&gt; Common.criterion
+PASS Compare.Learning.exact_repair -&gt; Common.extra_iff -&gt; Common.factor -&gt; Common.criterion
+PASS Compare.Learning.missing -&gt; Common.collision -&gt; Common.clash -&gt; Common.criterion
+PASS Transport.no_xor -&gt; Transport.monotone_table -&gt; Epistemic.monotone
+PASS Ordered.cannot_compute -&gt; Ordered.information_vs_order -&gt; Ordered.separator
+Environment check passed. Theorem declarations incl. generated ones: 253; with Lean.ofReduceBool: 7.
+&#x27;Common.criterion&#x27; depends on axioms: [Classical.choice]
+&#x27;Common.pairwise_is_not_global&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Compare.Exploration.minimum&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Compare.Circuit.picking&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Compare.Questions.exact_repair&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;RelayBound.exact_minimum&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Compare.Learning.exact_repair&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Ordered.separator&#x27; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#x27;Transport.no_xor&#x27; depends on axioms: [propext, Quot.sound]
+&#x27;Transport.intervention_boundary&#x27; depends on axioms: [propext]
+&#x27;Capacity.minimum_action&#x27; depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Total explicit theorem commands (includes private and reused lemmas): 130
+plain 68
+possible 109
+paired 264
+both 408
+external actions 65 matched pairs ((57, 126), (62, 193), (121, 198)) independent triple (57, 121, 193)
+SIE, Aion-Kairos, Yada-Relay, Epistemic and transport witnesses OK
+All checks passed.
+</pre></details><footer class="meta">再検査はZIPを展開し、Lean 4.13.0 と Python 3.10 以降で <code>py -3 verify.py</code> を実行してください。各ソースの冒頭に参照元と検証範囲を記載しています。</footer></main></html>

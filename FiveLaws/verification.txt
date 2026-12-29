@@ -1,0 +1,72 @@
+Lean (version 4.13.0, x86_64-unknown-linux-gnu, commit 6d22e0e5cc5a, Release)
+PASS SIE isolated theorem commands 9
+PASS NLSIE isolated theorem commands 6
+PASS AionKairos isolated theorem commands 30
+PASS Shanti isolated theorem commands 13
+'Shanti.full_cover' depends on axioms: [propext]
+'Shanti.distinct_columns' depends on axioms: [propext, Quot.sound]
+'Shanti.compact5_exact' depends on axioms: [propext, Quot.sound]
+'Shanti.relay_exact' depends on axioms: [propext, Quot.sound]
+'Shanti.relay_complete_iff' depends on axioms: [propext, Quot.sound]
+'Shanti.replay_not_complete' depends on axioms: [propext, Quot.sound]
+'Shanti.fixed_result_fails' depends on axioms: [propext]
+PASS Epistemic isolated theorem commands 13
+'Epistemic.monotone' depends on axioms: [propext]
+'Epistemic.forced_not' depends on axioms: [propext]
+'Epistemic.xor_iff_not' depends on axioms: [propext]
+'Epistemic.seed4' depends on axioms: [propext]
+'Epistemic.seed192_requires_not' depends on axioms: [propext, Quot.sound]
+'Epistemic.cannot_predict' depends on axioms: [propext]
+'Epistemic.one_extra' depends on axioms: [propext]
+'Epistemic.distinguishes_iff' depends on axioms: [propext]
+PASS Common module theorem commands 12
+PASS Cert module theorem commands 0
+PASS RelayBound module theorem commands 10
+'RelayBound.family_separates' depends on axioms: [propext, Quot.sound]
+'RelayBound.same_history' depends on axioms: [propext, Quot.sound]
+'RelayBound.adaptive_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayBound.compact5_recovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayBound.exact_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Transport module theorem commands 10
+PASS Order module theorem commands 4
+PASS Capacity module theorem commands 8
+'Capacity.minimum_action' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Capacity.minimum_normal' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Capacity.minimum_possible' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Capacity.minimum_paired' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Capacity.minimum_both' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+PASS Compare module theorem commands 15
+PASS Audit module theorem commands 0
+PASS Compare.Exploration.stop_from_bits -> Common.factor -> Common.criterion
+PASS Compare.Exploration.minimum -> Common.distinct_bound -> Common.symbol_bound -> Common.criterion
+PASS Compare.Circuit.external -> Common.criterion
+PASS Compare.Circuit.internal -> Common.collision -> Common.clash -> Common.criterion
+PASS Capacity.minimum_action -> Common.symbol_bound -> Common.criterion
+PASS Compare.Questions.exact_repair -> Common.extra_iff -> Common.factor -> Common.criterion
+PASS Compare.Questions.adaptive_limit -> Common.no_adaptive_rescue -> Common.collision -> Common.clash -> Common.criterion
+PASS RelayBound.exact_minimum -> RelayBound.compact5_recovers -> Common.factor -> Common.criterion
+PASS RelayBound.exact_minimum -> RelayBound.adaptive_lower -> Common.distinct_bound -> Common.symbol_bound -> Common.criterion
+PASS Compare.Learning.exact_repair -> Common.extra_iff -> Common.factor -> Common.criterion
+PASS Compare.Learning.missing -> Common.collision -> Common.clash -> Common.criterion
+PASS Transport.no_xor -> Transport.monotone_table -> Epistemic.monotone
+PASS Ordered.cannot_compute -> Ordered.information_vs_order -> Ordered.separator
+Environment check passed. Theorem declarations incl. generated ones: 253; with Lean.ofReduceBool: 7.
+'Common.criterion' depends on axioms: [Classical.choice]
+'Common.pairwise_is_not_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compare.Exploration.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compare.Circuit.picking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compare.Questions.exact_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelayBound.exact_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compare.Learning.exact_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ordered.separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.no_xor' depends on axioms: [propext, Quot.sound]
+'Transport.intervention_boundary' depends on axioms: [propext]
+'Capacity.minimum_action' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Total explicit theorem commands (includes private and reused lemmas): 130
+plain 68
+possible 109
+paired 264
+both 408
+external actions 65 matched pairs ((57, 126), (62, 193), (121, 198)) independent triple (57, 121, 193)
+SIE, Aion-Kairos, Yada-Relay, Epistemic and transport witnesses OK
+All checks passed.
