@@ -1,0 +1,251 @@
+{
+  "order": [
+    "identify",
+    "each",
+    "same",
+    "unique",
+    "pairs",
+    "shared"
+  ],
+  "constraints": {
+    "neither": [
+      "identify",
+      "each",
+      "same",
+      "unique",
+      "pairs",
+      "shared"
+    ],
+    "agree_only": [
+      "each",
+      "same",
+      "unique",
+      "pairs",
+      "shared"
+    ],
+    "conflict_only": [
+      "identify",
+      "same",
+      "unique",
+      "pairs",
+      "shared"
+    ],
+    "both": [
+      "same",
+      "unique",
+      "pairs",
+      "shared"
+    ]
+  },
+  "single": {
+    "SIE/stop": {
+      "n": 8,
+      "positive": 8,
+      "hits": [
+        0,
+        8,
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    "SIE/decision": {
+      "n": 8,
+      "positive": 1,
+      "hits": [
+        7,
+        1,
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    "NL-SIE/feasible": {
+      "n": 16,
+      "positive": 0,
+      "hits": [
+        16,
+        0,
+        16,
+        16,
+        16,
+        16
+      ]
+    },
+    "NL-SIE/gate1": {
+      "n": 16,
+      "positive": 2,
+      "hits": [
+        14,
+        2,
+        16,
+        16,
+        16,
+        16
+      ]
+    },
+    "Aion-Kairos/one-more": {
+      "n": 32,
+      "positive": 4,
+      "hits": [
+        32,
+        4,
+        32,
+        32,
+        32,
+        32
+      ]
+    },
+    "Shanti/identify": {
+      "n": 5,
+      "positive": 1,
+      "hits": [
+        5,
+        1,
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    "Shanti/next-bit": {
+      "n": 256,
+      "positive": 1,
+      "hits": [
+        255,
+        1,
+        256,
+        256,
+        256,
+        256
+      ]
+    },
+    "Epistemic/one-more": {
+      "n": 256,
+      "positive": 64,
+      "hits": [
+        256,
+        64,
+        256,
+        256,
+        256,
+        256
+      ]
+    }
+  },
+  "multi": {
+    "2": {
+      "n": 72896,
+      "positive": 60818,
+      "fp": [
+        0,
+        12078,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fn": [
+        60818,
+        0,
+        31996,
+        31612,
+        0,
+        0
+      ],
+      "examples": {
+        "overlap": {
+          "x": 0,
+          "goal": 1,
+          "circuits": [
+            59,
+            287
+          ],
+          "allowed": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ]
+        }
+      }
+    },
+    "3": {
+      "n": 1603712,
+      "positive": 1120606,
+      "fp": [
+        0,
+        483106,
+        0,
+        0,
+        1184,
+        0
+      ],
+      "fn": [
+        1120606,
+        0,
+        720880,
+        498512,
+        0,
+        0
+      ],
+      "examples": {
+        "triangle": {
+          "x": 0,
+          "goal": 1,
+          "circuits": [
+            59,
+            43,
+            35
+          ],
+          "allowed": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "overlap": {
+          "x": 0,
+          "goal": 1,
+          "circuits": [
+            59,
+            287,
+            103
+          ],
+          "allowed": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              3
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

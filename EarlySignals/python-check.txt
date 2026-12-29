@@ -1,0 +1,8 @@
+Compatible rule counts: [6, 5, 5, 4]
+Single-answer conditions: 597 positive: 81
+Agreement with direct decoding: [585, 81, 597, 597, 597, 597]
+2 tables: 60818 of 72896 have a common action.
+False positives: [0, 12078, 0, 0, 0, 0] False negatives: [60818, 0, 31996, 31612, 0, 0]
+3 tables: 1120606 of 1603712 have a common action.
+False positives: [0, 483106, 0, 0, 1184, 0] False negatives: [1120606, 0, 720880, 498512, 0, 0]
+Checks passed.

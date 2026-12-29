@@ -1,0 +1,26 @@
+Lean (version 4.13.0, x86_64-unknown-linux-gnu, commit 6d22e0e5cc5a, Release)
+'Choice.solves_iff_common' depends on axioms: [Classical.choice]
+'Choice.obstruction' does not depend on any axioms
+'Control.same_survival' depends on axioms: [propext, Quot.sound]
+'Control.same_effects_distinct' depends on axioms: [propext]
+'Control.no_plan_from_record' depends on axioms: [propext]
+'Control.adaptive_one' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Control.fixed_five' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Control.totals' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Control.valid_witnesses' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Control.four_miss' depends on axioms: [propext, Lean.ofReduceBool]
+'Control.fixed_minimum' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Control.adaptive_minimum' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'SelfWorld.ordinary_history' depends on axioms: [propext, Quot.sound]
+'SelfWorld.mirror_history' depends on axioms: [propext, Quot.sound]
+'SelfWorld.exactly_one_correct' depends on axioms: [propext, Quot.sound]
+'SelfWorld.clamp_iff' does not depend on any axioms
+'SelfWorld.named_clamp' does not depend on any axioms
+'SelfWorld.one_anchor' does not depend on any axioms
+'Control.same_feasibility' depends on axioms: [propext, Quot.sound]
+'Control.stop_iff_ready' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Control.necessary_count' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'SelfWorld.no_universal_naming' depends on axioms: [propext, Quot.sound]
+'AionKairos.MixedReference.mutation_consistency' depends on axioms: [propext, Quot.sound]
+'AionKairos.MixedReference.output_only_fails' depends on axioms: [propext]
+'Control.two_four' depends on axioms: [propext]

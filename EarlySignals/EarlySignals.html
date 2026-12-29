@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Early Signals ｜ 正解が一つなら、何が見分けられないか</title>
+<style>
+:root{color-scheme:light;--ink:#162f38;--muted:#47616b;--line:#cad9d6;--teal:#116356;--gold:#8e4316}
+*{box-sizing:border-box}
+body{background:#f5f6f1;color:var(--ink);margin:0;font:16px/1.8 "Yu Gothic UI","Noto Sans CJK JP",sans-serif}
+main{max-width:1000px;margin:auto;padding:clamp(16px,4vw,48px)}
+header{border-top:4px solid var(--teal);padding:18px 0 10px}
+small{font-weight:700;letter-spacing:.12em;color:var(--teal)}
+h1,h2,p{margin:0 0 .7rem}h1{font-size:clamp(26px,4vw,42px);line-height:1.35;letter-spacing:.015em;margin-top:12px}h2{font-size:1.2rem}
+p{max-width:46em}strong{color:var(--teal)}
+section{margin:1.5rem 0}button{font:inherit;font-weight:600;cursor:pointer;color:var(--ink);background:#fff;border:1px solid #809995;border-radius:8px;min-height:44px;padding:6px 12px}button:hover{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}button:focus-visible{outline:3px solid #d7883c;outline-offset:3px}button:disabled{cursor:default}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;font-size:.94rem}
+.panel{border:1px solid var(--line);background:white;border-radius:16px;padding:clamp(12px,3vw,28px)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,4vw,42px)}
+.line{display:grid;grid-template-columns:minmax(58px,1.15fr) repeat(3,minmax(42px,1fr));gap:6px;align-items:center;margin:10px 0;font-size:.96rem}.line button{font-size:1.03rem;font-variant-numeric:tabular-nums;padding:6px}
+.info{color:var(--muted);font-size:.9rem}.verdict{padding:9px 0;display:flex;gap:12px;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line);font-size:.96rem}.verdict b{white-space:nowrap;color:var(--gold)}.verdict b.yes{color:var(--teal)}
+#note{background:#e7f2ec;padding:14px 18px;border-radius:8px;margin:20px 0 0;max-width:none}#summary{margin-top:12px}
+footer{border-top:1px solid var(--line);padding:18px 0;font-size:.89rem;color:var(--muted)}
+a{color:#155e62;text-decoration-thickness:1px;text-underline-offset:3px}
+@media(max-width:720px){.cols{grid-template-columns:1fr}.tabs button{flex:1 0 42%;padding:6px 2px}.info,.verdict{font-size:.9rem}}
+</style>
+<main>
+<header><small>EARLY SIGNALS　/　LEAN FORMALIZATIONS</small>
+<h1>正解が一つなら、<wbr>何が見分けられないか</h1>
+<p>いくつかの状況が同じ記録を返します。実際の状況を知らないまま、どの状況でも成功する一手を選べるでしょうか。</p>
+<p>初期の事例を「同じ答えでよい場合」と「答えが食い違う場合」の2条件に置き換えても、6つの候補のうち<strong>4つの規則が残りました。</strong>各状況の正解が一つずつなら、この4規則は何例試しても同じ判定を返します。</p></header>
+<section aria-labelledby="try"><h2 id="try">4つの規則を比べる</h2>
+<div class="tabs" id="tabs" aria-label="例を選ぶ"></div>
+<div class="panel"><div class="cols">
+<div><h2>状況ごとの成功手</h2><p class="info">緑のボタンが成功手です。A、B、C を押すと切り替わります。各行に最低一つ残してください。</p>
+<div id="rows"></div><p id="summary" aria-live="polite"></p></div>
+<div><h2>規則ごとの判定</h2><div id="rules" aria-live="polite"></div></div>
+</div><p id="note" aria-live="polite"></p>
+</div>
+<noscript>操作には JavaScript を有効にしてください。判定例は同梱の README.md でも読めます。</noscript>
+</section>
+<section><h2>複数の正解があるとき</h2>
+<p>「共通手が二つ」と「2行ずつなら可」は、NL-SIE の回路を使った例です。入力 0000 の下位から順に A、B、C と呼び、どれか1ビットを変えて出力を1にします。</p>
+<p>回路59、43、35では、最初の2回路にA、最後の2回路にC、最初と最後の回路にBが通用します。3回路に通用する一手はありません。ここで「どの2行にもある」と「全行にある」の判定が分かれます。</p>
+</section>
+<section><h2>結果をどう読むか</h2>
+<p>5研究から作った単一解の597条件では、4規則はすべて直接検査と一致しました。複数解を許して3種類の出力表を組み合わせると、1,603,712条件のうち<strong>1,184条件</strong>で、どの2表にもある共通手が3表全体にはありませんでした。</p>
+<p>初期の事例と後の共通定理は両立します。ただし、当初からその規則を使っていたかどうかは特定できません。公開版は、結果を知った後に設けた条件から先を検証できます。初期の資料をその条件に置き換えた過程は検証範囲外です。</p>
+</section>
+<footer><a href="README.md">解説と再現手順</a>　<a href="Boundary.lean">Lean 証明</a>　<a href="results.json">集計結果</a></footer>
+</main>
+<script>
+'use strict';
+const examples=[
+ ['同じ正解',[1,1],['状況 1','状況 2']],
+ ['違う正解',[1,2],['状況 1','状況 2']],
+ ['共通手が二つ',[3,7],['回路 59','回路 287']],
+ ['2行ずつなら可',[3,5,6],['回路 59','回路 43','回路 35']]
+];
+const id=s=>document.getElementById(s), letters=['A','B','C'];
+const titles=['成功手の集合がすべて同じ','全行の共通手がちょうど一つ','どの2行にも共通手がある','全行の共通手が一つ以上ある'];
+let values=[], mode=0;
+function evaluate(v){
+ const m=v.reduce((a,b)=>a&b,7);
+ return [v.every(x=>x===v[0]), [1,2,4].includes(m),v.every(x=>v.every(y=>Boolean(x&y))),m!==0];
+}
+function select(i){values=examples[i][1].slice();mode=i;render()}
+function render(){
+ const same=values.every((m,k)=>examples[mode][1][k]===m);
+ [...id('tabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===mode&&same));
+ const box=id('rows');box.replaceChildren();
+ values.forEach((m,k)=>{
+   const row=document.createElement('div');row.className='line';
+   const label=same?examples[mode][2][k]:'状況 '+(k+1);
+   const name=document.createElement('span');name.textContent=label;row.append(name);
+   letters.forEach((l,j)=>{
+     const bit=1<<j,b=document.createElement('button');b.id='action-'+k+'-'+j;b.textContent=l;
+     b.setAttribute('aria-label',label+' の '+l);b.setAttribute('aria-pressed',Boolean(m&bit));b.disabled=m===bit;
+     b.onclick=()=>{values[k]^=bit;render();id(b.id).focus()};
+     row.append(b);
+   });
+   box.append(row);
+ });
+ const r=evaluate(values), common=values.reduce((a,b)=>a&b,7);
+ const list=letters.filter((l,j)=>common&(1<<j));
+ id('summary').textContent='全行の共通手　'+(list.join('、')||'なし');
+ const rules=id('rules');rules.replaceChildren();
+ r.forEach((x,j)=>{
+   const line=document.createElement('div');line.className='verdict';
+   const name=document.createElement('span');name.textContent=titles[j];line.append(name);
+   const ans=document.createElement('b');ans.textContent=x?'可':'不可';if(x)ans.className='yes';line.append(ans);rules.append(line)
+ });
+ let message;
+ if(r[2]&&!r[3])message='2行ずつ選ぶと共通手があります。どの手を選んでも、どこか1行では失敗します。';
+ else if(!r[3])message='共通手がない2行があります。4規則とも不可です。';
+ else if(!r[1])message='全行に通用する手が複数あります。「ちょうど一つ」という規則では不可になります。';
+ else if(!r[0])message='各行の集合が違っても、全行に通用する手が一つあります。';
+ else message='すべての行で同じ一手だけが成功します。4規則とも可です。';
+ id('note').textContent=message;
+}
+examples.forEach(([s],i)=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>select(i);id('tabs').append(b)});
+select(0);
+</script>
+</html>

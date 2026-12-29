@@ -1,0 +1,10 @@
+480 circuits, 264 records, 408 complete effect profiles.
+Adaptive (0 / 1 extra): 216 264
+Successful feasible interventions, adaptive and fixed: 5760 5760
+Fixed, size 0: 0 of 1 question sets suffice.
+Fixed, size 1: 0 of 32 question sets suffice.
+Fixed, size 2: 0 of 496 question sets suffice.
+Fixed, size 3: 0 of 4960 question sets suffice.
+Fixed, size 4: 0 of 35960 question sets suffice.
+Fixed, size 5: 192 of 201376 question sets suffice.
+OK
