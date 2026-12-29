@@ -1,0 +1,39 @@
+# Lean-Formalizations
+
+複数の研究で見つかった法則を、元のモデルごとに独立したまま Lean で証明します。研究をまたぐ定理の適用条件と、条件を外すと成立しなくなる例も収録します。
+
+## Five Laws　何を記録すれば、正しい判断ができるか
+
+ある回路に効く操作が存在すると分かっても、どのゲートを操作すればよいかまで分かるでしょうか。回路2と4は通常の32問にすべて同じ答えを返しますが、入力 `0100` で出力を変えられるのは、回路2では第1ゲート、回路4では第2ゲートだけです。
+
+この例を出発点に、5研究で記録から判断できることを比べます。
+
+> 同じ記録を返す候補すべてに通用する手が、記録ごとに少なくとも一つある。これが、記録だけを使って全候補で成功する決定的な方針が存在するための必要十分条件です。
+
+[共通定理](FiveLaws/Common.lean) · [各研究への適用](FiveLaws/Compare.lean) · [証明の依存検査](FiveLaws/Audit.lean) · [検証ログ](FiveLaws/verification.txt)
+
+| 独立した研究 | 証明したこと |
+|---|---|
+| [SIE](FiveLaws/SIE.lean) | 飽和停止の予測に必要な記憶と、実行か保留かを決めるのに必要な情報は異なる。 |
+| [NL-SIE](FiveLaws/NLSIE.lean) | 指定した480回路で、外部入力の一手を選ぶには65記号、全入力の通常出力を復元するには68記号が必要十分。両方とも固定長で7ビット。 |
+| [Aion-Kairos](FiveLaws/AionKairos.lean) | 回路1と25は一問追加すれば区別できる。回路2と4は通常32問の範囲内で何度聞いても区別できない。 |
+| [Shanti](FiveLaws/Shanti.lean) | Yada-Relay の機械全体を正確な応答から識別するには、設計した5例で十分。質問を適応的に選んでも最悪時に4例では足りない。 |
+| [Epistemic Exoskeleton](FiveLaws/Epistemic.lean) | 否定が必要だと判明しても、観測された例だけでは XOR と NAND のどちらか決まらない場合がある。 |
+
+各研究のファイルが読み込むのは `Std` だけです。比較用ファイルで、[回路と式の対応](FiveLaws/Transport.lean)、[演算の制約](FiveLaws/Order.lean)、[実演数の下限](FiveLaws/RelayBound.lean)、[最小記号数](FiveLaws/Capacity.lean) を検証します。対象は各研究から選んだ法則です。研究全体の同値性や学習器の成功率までは主張しません。
+
+## 読み方と再検証
+
+[再現用ZIPをダウンロード](FiveLaws.zip?raw=true)し、展開した `FiveLaws` フォルダーの [FiveLaws.html](FiveLaws/FiveLaws.html) をブラウザーで開くと、日本語の解説と証明を読めます。
+
+Lean 4.13.0 と Python 3.10 以降を用意し、`FiveLaws` フォルダーで実行します。
+
+```powershell
+py -3 verify.py
+```
+
+Linux と macOS では `python3 verify.py` を使います。独立した5ファイルを別々の空フォルダーで検査した後に、比較用の証明と検算を実行します。
+
+ソースの定理宣言は既存の証明・補題を含めて130件です。一般の存在証明には選択公理を使います。最小記号数を検査する `Capacity.lean` だけは `native_decide` を使い、コンパイラと実行系も信頼範囲に含めます。
+
+[検証手順・出典・対象範囲](FiveLaws/README.md)
