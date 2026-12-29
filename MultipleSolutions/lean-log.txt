@@ -1,0 +1,4 @@
+'Check.valid' does not depend on any axioms
+'Check.no_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check.panel' depends on axioms: [propext]
+'Check.separated' depends on axioms: [propext]

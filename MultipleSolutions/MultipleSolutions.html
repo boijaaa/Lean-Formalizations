@@ -1,0 +1,78 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Multiple Solutions ｜ 4規則を3問で見分ける</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f7f2;color:#1d3440;font:16px/1.85 "Yu Gothic UI","Noto Sans CJK JP",sans-serif;overflow-wrap:anywhere}main{max-width:830px;margin:auto;padding:38px 24px 70px}header{border-top:5px solid #245954;padding-top:15px}small,.label{color:#146257;font-size:13px;font-weight:bold;letter-spacing:.06em}h1{font:700 clamp(27px,5.1vw,41px)/1.45 "Yu Mincho","Noto Serif CJK JP",serif;margin:20px 0}h2{font-size:22px;line-height:1.53;margin:35px 0 12px}p{margin:10px 0 14px}strong{color:#146257}.box,details{background:#fffefa;padding:18px;border:1px solid #d6ddd6;border-radius:13px;margin:16px 0}.dark{background:#173d45;border-radius:13px;color:#fffdf8;padding:18px 22px;margin:20px 0}.dark b{color:#abe5cf}.note,footer{font-size:14px;color:#485b65}footer{border-top:1px solid #bdcdc6;margin-top:25px;padding-top:16px}table{width:100%;border-collapse:collapse;text-align:left;line-height:1.55;font-size:14px;margin:14px 0}td,th{padding:10px 8px;border-bottom:1px solid #d3dfd7}th{background:#e6eeea}.best,.tint{color:#10574c;background:#dff2e9;font-weight:700}code{font:600 16px/1.45 monospace;letter-spacing:.04em}button{border:1px solid #246157;color:#195c54;background:#fff;border-radius:8px;font:inherit;font-size:14px;padding:8px 11px;margin:3px 2px;cursor:pointer}button[aria-pressed=true]{background:#175751;color:white}.answer{color:#145349;font-weight:bold;margin-top:12px}.tag{color:#914219;border-bottom:2px solid #d79769}.bit{display:inline-block;min-width:1.9em;margin:1px;padding:5px 0;text-align:center;border-radius:5px;background:#e9efec}.hit{background:#176c5b;color:#fff}.live td{text-align:center}.live td:first-child{font-weight:700}.live th{text-align:center}summary{color:#15594e;font-weight:700;cursor:pointer}details{font-size:14px;padding:12px 16px}.table{overflow:auto}button:focus-visible{outline:3px solid #c37e4e}.sig{text-align:center;font-weight:bold}a{color:#185e55} @media(max-width:560px){main{padding:22px 14px 46px}.box,details,.dark{padding:13px}td,th{font-size:12px;padding:9px 4px}h2{font-size:19px}.bit{min-width:1.65em}button{padding:6px 8px}code{font-size:14px}}@media print{main{padding:0}body{background:white}.box,details,table{break-inside:avoid}button{display:none}}
+</style>
+<main><header><small>LEAN FORMALIZATIONS　／　MULTIPLE SOLUTIONS</small>
+<h1>正解が複数あるとき、<br>4規則を何問で見分けられるか</h1>
+<p><strong>問題を先に固定し、可・不可だけを尋ねるなら、最小は3問です。</strong>どの状況にも少なくとも一つの成功手があるとします。どの状況かは分からず、その全てに通用する同じ一手を選べるかを調べます。</p></header>
+<h2>1　一つの選択から分かること</h2>
+<p>4案のある3問で、順に A、B、C が選ばれたとします。選ばれたものを含めて各問に正解が二つあると仮定し、記録されていないもう一つの正解を変えてみます。</p>
+<div class="box"><div class="label">同じ記録に合う二つの例</div>
+<table><tr><th>問題</th><th>記録された選択</th><th>仮の第2候補</th></tr>
+<tr><td>1</td><td>A</td><td>B</td></tr>
+<tr><td>2</td><td>B</td><td><span id="option" class="tag">A</span></td></tr>
+<tr><td>3</td><td>C</td><td>A</td></tr></table>
+<div class="note">問題2で、Bのほかに何が正解かを切り替えられます。</div>
+<button data-alt="0" aria-pressed="true">Aを許す</button><button data-alt="1" aria-pressed="false">Cを許す</button>
+<div class="answer" id="out" aria-live="polite">3問ともAが使えます。</div>
+<p class="note">Cを許す場合は、どの2問にも共通の方法があるのに、全3問で使える方法がなくなります。</p></div>
+<p>第2候補は各問3通りで計27通り。全3問に共通の方法がある場合は10通り、ない場合は17通りです。</p>
+<details><summary>選択の重複を変えた比較</summary>
+<p>選択肢名と問題順の違いを除くと、3回とも同じ案、2回だけ同じ案、全て別の案の3種類があります。表の分子は、記録を満たす割り当てのうち全問に共通の答えがある数です。</p>
+<table><tr><th>各問の正解数</th><th>AAA</th><th>AAB</th><th>ABC</th></tr>
+<tr><td>1以上</td><td>512 / 512</td><td>365 / 512</td><td>323 / 512</td></tr>
+<tr><td>2以上</td><td>343 / 343</td><td>289 / 343</td><td>275 / 343</td></tr>
+<tr><td>ちょうど2</td><td>27 / 27</td><td>13 / 27</td><td>10 / 27</td></tr></table>
+<p>選ばれなかった3案の各々を許すか否かで1問8通り、3問で512通りです。数えたのは条件を満たす組み合わせです。選択の確率分布は仮定していません。</p></details>
+<h2>2　1ビットの反転で3組の距離をそろえる</h2>
+<p>2行のビットが異なる列の個数を距離とします。3行のうち1行の1桁を反転し、3組の距離を等しくします。元の配置で15か所を順に試します。</p>
+<div class="box"><small>元の入力　／　左から数えた列番号</small>
+<table class="live"><tr><th>行</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+<tr><td>A</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>B</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>C</td><td>1</td><td class="hit">1</td><td>1</td><td>1</td><td class="hit">1</td></tr></table>
+<strong>正解はC行の2列目か5列目。</strong>どちらか一方を反転すると、3組の距離が (2, 1, 3) から (2, 2, 2) になります。</div>
+<h2>3　元の3行から、4規則を区別する</h2>
+<p>3行を一緒に列ごと入れ替えます。3組の距離も、正解が2か所あることも変わりません。どの配置になったかを伏せて、<strong>どれが来ても成功する同じ1か所を先に指定できるか</strong>を判定します。</p>
+<div class="box"><small>下のボタンで比較する配置を変更</small><br>
+<button data-g="0" aria-pressed="false">問1　同じ2解</button><button data-g="1" aria-pressed="false">問2　1解だけ共通</button><button data-g="2" aria-pressed="true">問3　3配置</button>
+<table class="live"><thead><tr><th>配置</th><th>A行</th><th>B行</th><th>成功するCの列</th></tr></thead><tbody id="layouts"><tr><td>元</td><td>00110</td><td>01111</td><td>2・5</td></tr><tr><td>別1</td><td>01010</td><td>01111</td><td>3・5</td></tr><tr><td>別2</td><td>00011</td><td>01111</td><td>2・3</td></tr></tbody></table>
+<div class="note">C行はいずれも 11111。色のついた列は、その配置で成功します。</div>
+<div class="answer" id="common" aria-live="polite">どの2配置にも共通する列があります。3配置全てに共通する列はありません。</div></div>
+<div class="table"><table><tr><th>判定に使う条件</th><th>問1</th><th>問2</th><th>問3</th></tr>
+<tr><td>正解の集合が完全に同じ</td><td>可</td><td>不可</td><td>不可</td></tr>
+<tr><td>全体に共通の正解がただ一つ</td><td>不可</td><td>可</td><td>不可</td></tr>
+<tr><td>どの2配置にも共通の正解がある</td><td>可</td><td>可</td><td>可</td></tr>
+<tr class="best"><td>全配置に共通の正解が一つ以上ある</td><td>可</td><td>可</td><td>不可</td></tr></table></div>
+<p>実際に全セルを試した結果は、順に<strong>可・可・不可</strong>です。4番目の Five Laws と一致します。全体で固定した手を尋ねているので、この一致は課題の定義から説明できます。</p>
+<div class="dark"><b>今回のLean証明</b><br>どの状況にも少なくとも一つの正解があり、先に問題を固定し、可・不可の答えだけで4規則を区別する場合、2問では足りません。この3問で初めて4通りの答え方を区別できます。</div>
+<details><summary>4,495組の検算と条件を変えた対照</summary>
+<p>元の5列を並べ替えた120通りから、同じ配置をまとめると30通り。各配置で正解は2か所です。2配置の435組、3配置の4,060組を全て検査し、15通りの操作を全配置に同じように施して可否を確認しました。</p>
+<table><tr><th>条件</th><th>2配置での誤り</th><th>3配置での誤り</th></tr><tr><td>集合が完全一致</td><td>270</td><td>1,080</td></tr><tr><td>共通の手が唯一</td><td>30</td><td>10</td></tr><tr><td>2配置ずつ共通</td><td>0</td><td>270</td></tr><tr class="best"><td>全配置に共通</td><td>0</td><td>0</td></tr></table>
+<p>2配置では300組、3配置では1,090組に成功手がありました。追加で、共通の0の列を挿入する位置だけを変えた6配置を検査しました。2配置以上の全57組では、2配置ずつの共通性と全体の共通性は一致しました。共通の1でも同じです。</p>
+<p>配置が見える対照では「AとBが違う列のうち、左の列のCを反転する」も「右の列のCを反転する」も30配置全てで成功します。同じ絶対位置を指定するか、共通の選び方を指定するかで結論が変わります。</p></details>
+<details><summary>ほかの2課題での検算</summary>
+<p><b>6変数の関係。</b>6個のビットの相対関係を一つに絞る課題です。5回の四択で1,024経路のうち264経路が成功。第4手までの256経路中、最後の正解が2つあるものは96、3つあるものは12でした。これら108経路を3つずつ組み合わせた204,156組のうち、21,346組で、どの2経路にも最終手が共通するのに3経路全体にはありませんでした。</p>
+<p><b>Logic Hybrid Engineの要素削除。</b>公開済みの到達判定表を再集計すると、6要素のうち外しても最終研究に届くものは、固定重みで6、学習した順位の引き継ぎを認めないと5、出典条件を厳しくすると6でした。共通して外せるものは5要素。3条件で同じ要素を一つ外せるかと問うと、前の2規則は不可、後ろの2規則は可を返します。</p></details>
+<h2>適用範囲</h2>
+<p>Leanで証明したのは4規則の論理的な関係と、固定した3問で判定が分かれることです。成功する位置はPythonで列挙しました。途中の回答で次の問題を変える場合や、選択者が実際にどの規則を使ったかは対象外です。</p>
+<footer>Multiple Solutions　／　Lean 4.13.0。定義・出典・検算手順は同梱のREADMEに記載しています。</footer></main>
+<script>
+const options=document.querySelectorAll('[data-alt]'), tabs=document.querySelectorAll('[data-g]');
+for(const b of options)b.onclick=()=>{
+ for(const x of options)x.setAttribute('aria-pressed',x===b?'true':'false');
+ const k=+b.dataset.alt;
+ document.getElementById('option').textContent=k?'C':'A';
+ document.getElementById('out').textContent=k?'どの2問にも共通の方法がありますが、全3問で使える方法はありません。':'3問ともAが使えます。';
+};
+const cfg=[['元','00110','01111'],['別1','01010','01111'],['別2','00011','01111'],['別3','10010','11011']];
+const dist=(a,b)=>Array.from(a).filter((v,i)=>v!==b[i]).length;
+function solve(a,b){return [1,2,3,4,5].filter(j=>{const c='11111'.split('');c[j-1]='0';return dist(a,c)===dist(a,b)&&dist(b,c)===dist(a,b)})}
+for(const b of tabs)b.onclick=()=>{
+ for(const x of tabs)x.setAttribute('aria-pressed',x===b?'true':'false');
+ const ids=[[0,3],[0,1],[0,1,2]][+b.dataset.g], cells=ids.map(i=>solve(cfg[i][1],cfg[i][2]));
+ document.getElementById('layouts').innerHTML=ids.map((i,r)=>'<tr><td>'+cfg[i][0]+'</td><td><code>'+cfg[i][1]+'</code></td><td><code>'+cfg[i][2]+'</code></td><td>'+[1,2,3,4,5].map(v=>'<span class="bit '+(cells[r].includes(v)?'hit':'')+'">'+(cells[r].includes(v)?v:'·')+'</span>').join('')+'</td></tr>').join('');
+ const common=cells[0].filter(v=>cells.every(c=>c.includes(v)));
+ document.getElementById('common').textContent=common.length?'固定して選べるのはC行の'+common.join('列目と')+'列目です。':'どの2配置にも共通する列があります。3配置全てに共通する列はありません。';
+};tabs[2].click();
+</script></html>
