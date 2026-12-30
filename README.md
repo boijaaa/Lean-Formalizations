@@ -6,6 +6,8 @@
 
 480回路で、後から指定される入力に有効なゲートを選びます。通常の32回答を見てから追加質問を選べば **最悪1問**、先に全回路共通の質問を固定するなら **5問** が必要十分です。質問を打ち切る条件と、観測装置の内外を区別できる条件も証明しました。
 
+1問と5問の証明は、有限個の場合を全部調べる所に `native_decide` を使います。この部分は Lean の検査だけでなく、コンパイラと実行系も信頼範囲に含みます。
+
 [解説と再現手順](AionIntervention/README.md) · [Lean 証明](AionIntervention/AionIntervention.lean) · [再現用 ZIP](AionIntervention.zip?raw=true)
 
 ## Early Signals　初期の介入から共通定理を予測できたか
@@ -55,3 +57,11 @@ Linux と macOS では `python3 verify.py` を使います。独立した5ファ
 ソースの定理宣言は既存の証明・補題を含めて130件です。一般の存在証明には選択公理を使います。最小記号数を検査する `Capacity.lean` だけは `native_decide` を使い、コンパイラと実行系も信頼範囲に含めます。
 
 [検証手順・出典・対象範囲](FiveLaws/README.md)
+
+## だれが書いたか
+
+Lean の証明、プログラム、文書は、Claude と ChatGPT が書きました。
+
+## ライセンス
+
+[MIT License](LICENSE)
