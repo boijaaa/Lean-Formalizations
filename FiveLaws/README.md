@@ -32,7 +32,7 @@ python3 verify.py
 | Shanti.lean | 設計実演による規則同定と有限世代での継承 | [Yada-Relay](https://github.com/boijaaa/shanti-shanti-shanti/tree/main/experiments/yada/Yada-Relay) |
 | Epistemic.lean | 演算子制約、観測不足、追加で必要な質問 | [演算子の生成](https://github.com/boijaaa/Epistemic-Exoskeleton/tree/main/experiments/v03_operator_synthesis) |
 
-AionKairos.lean の Original 節は既存の AionIntervention.lean から対象型の略称を変更して再利用しました。ほかの研究の定義を import する独立モジュールはありません。Git blob の識別子は各ソース先頭にあります。参照した過去の外部プログラム自体の実行や再配布は不要です。
+AionKairos.lean の Original 節は既存の AionIntervention.lean から再利用しました。ほかの研究の定義を import する独立モジュールはありません。Git blob の識別子は各ソース先頭にあります。参照した過去の外部プログラム自体の実行や再配布は不要です。
 
 ## 比較と補足
 

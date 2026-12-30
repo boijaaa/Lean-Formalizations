@@ -34,14 +34,14 @@ structure Species where
   formula : Data → Prop
   observe : Data → Question → Bool
 
-abbrev IUTObject (s : Species.{u}) := { x : s.Data // s.formula x }
+abbrev Object (s : Species.{u}) := { x : s.Data // s.formula x }
 
-def ans {s : Species.{u}} (x : IUTObject s) (q : s.Question) : Bool :=
+def ans {s : Species.{u}} (x : Object s) (q : s.Question) : Bool :=
   s.observe x.val q
 
 /-- 翻訳案。対象の変換と質問番号の対応を分ける。保存性の証明はまだ持たない。 -/
 structure Mutation (s : Species.{u}) (t : Species.{v}) where
-  reconstruct : IUTObject s → IUTObject t
+  reconstruct : Object s → Object t
   rename : s.Question → t.Question
   back : t.Question → s.Question
 
@@ -52,12 +52,12 @@ variable {s : Species.{u}} {t : Species.{v}}
 structure Preserves (m : Mutation s t) : Prop where
   left : ∀ q, m.back (m.rename q) = q
   right : ∀ r, m.rename (m.back r) = r
-  observations : ∀ (x : IUTObject s) q,
+  observations : ∀ (x : Object s) q,
     ans (m.reconstruct x) (m.rename q) = ans x q
 
 /-- 観測が異なる二対象を、一つのものへ潰した変換は不合格。 -/
 theorem cannot_collapse {m : Mutation s t} (h : Preserves m)
-    {x y : IUTObject s} {q : s.Question} (diff : ans x q ≠ ans y q) :
+    {x y : Object s} {q : s.Question} (diff : ans x q ≠ ans y q) :
     m.reconstruct x ≠ m.reconstruct y := by
   intro eq
   apply diff
@@ -65,35 +65,35 @@ theorem cannot_collapse {m : Mutation s t} (h : Preserves m)
 
 /-- 棄却案と「ここは合っている」と指摘された位置。 -/
 structure Clue (s : Species.{u}) where
-  rejected : IUTObject s
+  rejected : Object s
   place : s.Question
 
 def send (m : Mutation s t) (e : Clue s) : Clue t :=
   ⟨m.reconstruct e.rejected, m.rename e.place⟩
 
 /-- 公開母集団の頻度。同じ応答語に移る回路も一つずつ数える。 -/
-def freq (pop : List (IUTObject s)) (q : s.Question) (b : Bool) : Nat :=
+def freq (pop : List (Object s)) (q : s.Question) (b : Bool) : Nat :=
   pop.countP fun x => ans x q == b
 
-def agrees (x p : IUTObject s) (q : s.Question) : Prop := ans x q = ans p q
+def agrees (x p : Object s) (q : s.Question) : Prop := ans x q = ans p q
 
 /-- match は指摘の一致と、棄却案とはどこかで違うことを両方要求する。 -/
-def matchesClue (x : IUTObject s) (e : Clue s) : Prop :=
+def matchesClue (x : Object s) (e : Clue s) : Prop :=
   agrees x e.rejected e.place ∧ ¬ (∀ q, agrees x e.rejected q)
 
 /-- 定数の質問を除外し、候補と棄却案が一致する場所を取る。 -/
-def eligible (pop : List (IUTObject s)) (x p : IUTObject s) (q : s.Question) : Prop :=
+def eligible (pop : List (Object s)) (x p : Object s) (q : s.Question) : Prop :=
   agrees x p q ∧ 0 < freq pop q false ∧ 0 < freq pop q true
 
 /-- 未使用の質問を優先する。使用状況が同じなら、同じ答えを出す回路数が
     少ない方を優先する。同率はすべて認める。 -/
-def atLeastAsGood (pop : List (IUTObject s)) (used : List s.Question)
-    (x : IUTObject s) (q j : s.Question) : Prop :=
+def atLeastAsGood (pop : List (Object s)) (used : List s.Question)
+    (x : Object s) (q j : s.Question) : Prop :=
   (q ∉ used ∧ j ∈ used) ∨
   ((q ∈ used ↔ j ∈ used) ∧ freq pop q (ans x q) ≤ freq pop j (ans x j))
 
-def selectable (pop : List (IUTObject s)) (used : List s.Question)
-    (x : IUTObject s) (e : Clue s) : Prop :=
+def selectable (pop : List (Object s)) (used : List s.Question)
+    (x : Object s) (e : Clue s) : Prop :=
   eligible pop x e.rejected e.place ∧
   ∀ j, eligible pop x e.rejected j → atLeastAsGood pop used x e.place j
 
@@ -101,12 +101,12 @@ inductive Mode where
   | matchOnly
   | replay
 
-def accepts (mode : Mode) (pop : List (IUTObject s)) (used : List s.Question)
-    (x : IUTObject s) (e : Clue s) : Prop :=
+def accepts (mode : Mode) (pop : List (Object s)) (used : List s.Question)
+    (x : Object s) (e : Clue s) : Prop :=
   matchesClue x e ∧ (mode = .replay → selectable pop used x e)
 
 /-- 全手に一つの x を使う。各手の選択可否はその手より前の履歴だけから判定する。 -/
-def survives (mode : Mode) (pop : List (IUTObject s)) (x : IUTObject s)
+def survives (mode : Mode) (pop : List (Object s)) (x : Object s)
     (used : List s.Question) : List (Clue s) → Prop
   | [] => True
   | e :: es => accepts mode pop used x e ∧ survives mode pop x (e.place :: used) es
@@ -115,7 +115,7 @@ def survives (mode : Mode) (pop : List (IUTObject s)) (x : IUTObject s)
     条件下では、候補ごとの一手の受理判定が一致すればよく、かつそれが必要。
     二つの母集団を独立に与えられる。 -/
 theorem history_iff_step (m : Mutation s t) (mode : Mode)
-    (pa : List (IUTObject s)) (pb : List (IUTObject t)) :
+    (pa : List (Object s)) (pb : List (Object t)) :
     (∀ x used es, survives mode pb (m.reconstruct x) (used.map m.rename)
         (es.map (send m)) ↔ survives mode pa x used es) ↔
     (∀ x used e, accepts mode pb (used.map m.rename) (m.reconstruct x)
@@ -132,10 +132,10 @@ theorem history_iff_step (m : Mutation s t) (mode : Mode)
 
 /-- 同じ世界内で公開度数を変えた場合。情報を持つ質問と、同率を含む希少度の
     順序が同じなら、母集団の大きさが異なっても判定は保存される。十分条件。 -/
-theorem same_order_suffices (pa pb : List (IUTObject s))
+theorem same_order_suffices (pa pb : List (Object s))
     (support : ∀ q b, 0 < freq pa q b ↔ 0 < freq pb q b)
     (order : ∀ q b j c, freq pa q b ≤ freq pa j c ↔ freq pb q b ≤ freq pb j c)
-    (mode : Mode) (x : IUTObject s) (used : List s.Question) (es : List (Clue s)) :
+    (mode : Mode) (x : Object s) (used : List s.Question) (es : List (Clue s)) :
     survives mode pa x used es ↔ survives mode pb x used es := by
   induction es generalizing used with
   | nil => simp [survives]
@@ -163,7 +163,7 @@ theorem seen (q : s.Question) (used : List s.Question) :
     exact e ▸ hu
   · exact fun hq => ⟨q, hq, rfl⟩
 
-theorem frequencies (pop : List (IUTObject s)) (q : s.Question) (b : Bool) :
+theorem frequencies (pop : List (Object s)) (q : s.Question) (b : Bool) :
     freq (pop.map m.reconstruct) (m.rename q) b = freq pop q b := by
   unfold freq
   rw [List.countP_map]
@@ -171,29 +171,29 @@ theorem frequencies (pop : List (IUTObject s)) (q : s.Question) (b : Bool) :
   intro x _
   simp only [Function.comp_apply, h.observations]
 
-theorem agreement (x p : IUTObject s) (q : s.Question) :
+theorem agreement (x p : Object s) (q : s.Question) :
     agrees (m.reconstruct x) (m.reconstruct p) (m.rename q) ↔ agrees x p q := by
   simp only [agrees, h.observations]
 
-theorem matching (x : IUTObject s) (e : Clue s) :
+theorem matching (x : Object s) (e : Clue s) :
     matchesClue (m.reconstruct x) (send m e) ↔ matchesClue x e := by
   unfold matchesClue
   rw [h.all_questions]
   simp only [send, h.agreement]
 
-theorem eligibility (pop : List (IUTObject s)) (x p : IUTObject s) (q : s.Question) :
+theorem eligibility (pop : List (Object s)) (x p : Object s) (q : s.Question) :
     eligible (pop.map m.reconstruct) (m.reconstruct x) (m.reconstruct p) (m.rename q)
       ↔ eligible pop x p q := by
   simp only [eligible, h.agreement, h.frequencies]
 
-theorem ranking (pop : List (IUTObject s)) (used : List s.Question)
-    (x : IUTObject s) (q j : s.Question) :
+theorem ranking (pop : List (Object s)) (used : List s.Question)
+    (x : Object s) (q j : s.Question) :
     atLeastAsGood (pop.map m.reconstruct) (used.map m.rename) (m.reconstruct x)
       (m.rename q) (m.rename j) ↔ atLeastAsGood pop used x q j := by
   simp only [atLeastAsGood, h.seen, h.observations, h.frequencies]
 
-theorem selection (pop : List (IUTObject s)) (used : List s.Question)
-    (x : IUTObject s) (e : Clue s) :
+theorem selection (pop : List (Object s)) (used : List s.Question)
+    (x : Object s) (e : Clue s) :
     selectable (pop.map m.reconstruct) (used.map m.rename) (m.reconstruct x) (send m e)
       ↔ selectable pop used x e := by
   unfold selectable
@@ -201,7 +201,7 @@ theorem selection (pop : List (IUTObject s)) (used : List s.Question)
   simp only [send, h.eligibility, h.ranking]
 
 /-- 任意長の履歴で、翻訳の前後に同じ判定が出る。 -/
-theorem history (mode : Mode) (pop : List (IUTObject s)) (x : IUTObject s)
+theorem history (mode : Mode) (pop : List (Object s)) (x : Object s)
     (used : List s.Question) (es : List (Clue s)) :
     survives mode (pop.map m.reconstruct) (m.reconstruct x) (used.map m.rename)
       (es.map (send m)) ↔ survives mode pop x used es := by
@@ -214,7 +214,7 @@ theorem history (mode : Mode) (pop : List (IUTObject s)) (x : IUTObject s)
 /-- すべてのB対象がA由来なら、残存集合そのものがAの残存集合の像になる。
     毎回違う証人に差し替えることはできない。 -/
 theorem image_exact (cover : ∀ y, ∃ x, m.reconstruct x = y)
-    (mode : Mode) (pop : List (IUTObject s)) (es : List (Clue s)) (y : IUTObject t) :
+    (mode : Mode) (pop : List (Object s)) (es : List (Clue s)) (y : Object t) :
     survives mode (pop.map m.reconstruct) y [] (es.map (send m)) ↔
       ∃ x, m.reconstruct x = y ∧ survives mode pop x [] es := by
   constructor
@@ -302,7 +302,7 @@ structure Response where
 def B : Species where
   Data := Response
   Question := Slot
-  formula := fun w => ∃ c : IUTObject A, encode c.val = w.bits
+  formula := fun w => ∃ c : Object A, encode c.val = w.bits
   observe := fun w j => w.bits.testBit j.bit.val
 
 def bridge : Mutation A B where
@@ -323,22 +323,22 @@ theorem bridge_ok : Preserves bridge := by
     change answer x.val (flip (flip q)).val = _
     rw [flip_twice]
 
-theorem all_from_A (y : IUTObject B) : ∃ x, bridge.reconstruct x = y := by
+theorem all_from_A (y : Object B) : ∃ x, bridge.reconstruct x = y := by
   obtain ⟨x, hx⟩ := y.property
   exact ⟨x, Subtype.ext (congrArg Response.mk hx)⟩
 
-def catalogue : List (IUTObject A) :=
+def catalogue : List (Object A) :=
   (List.range 480).attach.map fun i => ⟨i.val, List.mem_range.mp i.property⟩
 
 /-- 主定理。全480回路を母集団とし、重複を重みとして引き継ぐ。
     任意の手数で、Bの許容候補はAの許容候補の像にちょうど一致する。 -/
-theorem mutation_consistency (mode : Mode) (es : List (Clue A)) (y : IUTObject B) :
+theorem mutation_consistency (mode : Mode) (es : List (Clue A)) (y : Object B) :
     survives mode (catalogue.map bridge.reconstruct) y [] (es.map (send bridge)) ↔
       ∃ x, bridge.reconstruct x = y ∧ survives mode catalogue x [] es :=
   bridge_ok.image_exact all_from_A mode catalogue es y
 
 /-- 翻訳後も同じ正解を残せるか。元で規則と整合した履歴が前提。 -/
-theorem target_survives (mode : Mode) (target : IUTObject A) (es : List (Clue A))
+theorem target_survives (mode : Mode) (target : Object A) (es : List (Clue A))
     (valid : survives mode catalogue target [] es) :
     survives mode (catalogue.map bridge.reconstruct) (bridge.reconstruct target) []
       (es.map (send bridge)) :=
@@ -358,10 +358,10 @@ theorem untranslated_fails : ¬ Preserves untranslated := by
 
 /-- 回路 2 と 4 は異なるが、介入の16問も含めた応答語が同じになる。 -/
 theorem no_id_decoder :
-    ¬ ∃ decode : IUTObject B → IUTObject A, ∀ x, decode (bridge.reconstruct x) = x := by
+    ¬ ∃ decode : Object B → Object A, ∀ x, decode (bridge.reconstruct x) = x := by
   rintro ⟨decode, h⟩
-  let a : IUTObject A := ⟨(2 : Nat), by simp [A]⟩
-  let b : IUTObject A := ⟨(4 : Nat), by simp [A]⟩
+  let a : Object A := ⟨(2 : Nat), by simp [A]⟩
+  let b : Object A := ⟨(4 : Nat), by simp [A]⟩
   have same : bridge.reconstruct a = bridge.reconstruct b :=
     Subtype.ext (congrArg Response.mk (by decide : encode 2 = encode 4))
   have eq : a = b := by rw [← h a, ← h b, same]
@@ -444,7 +444,7 @@ abbrev Input := Fin 16
 abbrev Plan := Input → Bool
 abbrev Probe := Input × Bool
 
-def asA (c : Circuit) : IUTObject A := ⟨c.val, c.isLt⟩
+def asA (c : Circuit) : Object A := ⟨c.val, c.isLt⟩
 
 /-- 以前の証明の B 側のビット列そのもの。 -/
 def record (c : Circuit) : Nat := encode c.val

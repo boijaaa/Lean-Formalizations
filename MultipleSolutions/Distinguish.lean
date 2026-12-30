@@ -58,6 +58,52 @@ def answer (ss : List Moves) : List Bool :=
    ss.all (fun s => ss.all (fun t => cells.any (fun j => s j && t j))),
    !common.isEmpty]
 
+-- The panel uses the Boolean function `answer`. This theorem ties it to the four
+-- rules defined at the top: for every list of success masks, the four entries of
+-- `answer` are Equal, Unique, Pair and AllOK, in this order. State i is the i-th
+-- mask of the list, and `ok i j` means that move j succeeds in state i.
+theorem answer_iff (ss : List Moves) :
+    let ok := fun (i : Fin ss.length) (j : Fin 3) => ss.get i j = true
+    ∃ e u p g, answer ss = [e, u, p, g] ∧
+      (e = true ↔ Equal ok) ∧ (u = true ↔ Unique ok) ∧
+      (p = true ↔ Pair ok) ∧ (g = true ↔ AllOK ok) := by
+  intro ok
+  have mem : ∀ j : Fin 3, j ∈ cells := by decide
+  have all : ∀ f : Moves → Bool, ss.all f = true ↔ ∀ i, f (ss.get i) = true := fun f =>
+    List.all_eq_true.trans ⟨fun h i => h _ (List.get_mem ss i.val i.isLt), fun h s hs => by
+      obtain ⟨i, rfl⟩ := List.mem_iff_get.mp hs
+      exact h i⟩
+  let q : Fin 3 → Bool := fun j => ss.all (fun s => s j)
+  have hq : ∀ j, q j = true ↔ ∀ i, ok i j := fun j => all (fun s => s j)
+  have hu : ((cells.filter q).length == 1) =
+      cells.any (fun j => q j && cells.all (fun k => !q k || k == j)) := by
+    simp only [cells, List.filter, List.any, List.all]
+    cases q 0 <;> cases q 1 <;> cases q 2 <;> rfl
+  have hg : (!(cells.filter q).isEmpty) = cells.any q := by
+    simp only [cells, List.filter, List.any]
+    cases q 0 <;> cases q 1 <;> cases q 2 <;> rfl
+  refine ⟨_, _, _, _, rfl, ?_, ?_, ?_, ?_⟩
+  · simp only [all, List.all_eq_true, beq_iff_eq]
+    exact ⟨fun h x y j => Iff.of_eq (congrArg (· = true) (h x y j (mem j))),
+      fun h x y j _ => Bool.eq_iff_iff.mpr (h x y j)⟩
+  · refine (show _ = _ from hu) ▸ ?_
+    simp only [List.any_eq_true, List.all_eq_true, Bool.and_eq_true, Bool.or_eq_true,
+      Bool.not_eq_true', beq_iff_eq]
+    constructor
+    · rintro ⟨j, _, hj, h⟩
+      refine ⟨j, (hq j).mp hj, fun k hk => (h k (mem k)).resolve_left ?_⟩
+      rw [(hq k).mpr hk]; decide
+    · rintro ⟨j, hj, h⟩
+      refine ⟨j, mem j, (hq j).mpr hj, fun k _ => ?_⟩
+      cases hk : q k with
+      | false => exact Or.inl rfl
+      | true => exact Or.inr (h k ((hq k).mp hk))
+  · simp only [all, List.any_eq_true, Bool.and_eq_true]
+    exact ⟨fun h x y => (h x y).imp fun j hj => hj.2, fun h x y => (h x y).imp fun j hj => ⟨mem j, hj⟩⟩
+  · refine (show _ = _ from hg) ▸ ?_
+    simp only [List.any_eq_true]
+    exact ⟨fun ⟨j, _, hj⟩ => ⟨j, (hq j).mp hj⟩, fun ⟨j, hj⟩ => ⟨j, mem j, (hq j).mpr hj⟩⟩
+
 theorem panel :
     answer [a,a] = [true,false,true,true] ∧
     answer [a,b] = [false,true,true,true] ∧
@@ -67,6 +113,7 @@ def signature (i : Fin 4) : List Bool :=
 theorem separated : ∀ i j : Fin 4, signature i = signature j → i = j := by decide
 #print axioms valid
 #print axioms no_two
+#print axioms answer_iff
 #print axioms panel
 #print axioms separated
 end Check
