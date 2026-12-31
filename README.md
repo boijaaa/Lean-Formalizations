@@ -2,6 +2,14 @@
 
 複数の研究で見つかった法則を、元のモデルごとに独立したまま Lean で証明します。研究をまたぐ定理の適用条件と、条件を外すと成立しなくなる例も収録します。
 
+## Elliptic Prime Witness　大きさと付値の条件を同じ素数で満たす
+
+[Epistemic Exoskeleton v0.19 の原稿](https://github.com/boijaaa/Epistemic-Exoskeleton/blob/main/experiments/v19_theta_volume/ThetaVolume/Family.md)の第1〜4節を Lean 4.32.0 で形式化しました。13 の倍点族について、必要な大きさと付値の条件を同時に満たす素数が選択外に存在することを証明しました。指定の `Profile` と $j$ 不変量を持つ初期Θデータでは、この素数の存在を仮定せずに体積不等式を導けます。任意の初期Θデータに対する IUT III 系3.12は未証明です。
+
+[主定理](EllipticPrimeWitness/Family.lean) · [補助命題](EllipticPrimeWitness/FamilyDetails.lean) · [体積比較](EllipticPrimeWitness/FamilyVolume.lean) · [検証記録と再現手順](EllipticPrimeWitness/README.md) · [再現用 ZIP](EllipticPrimeWitness.zip?raw=true)
+
+再現手順は、リポジトリでは `EllipticPrimeWitness/`、ZIP 展開後は `Family/` から開始します。
+
 ## Aion Intervention　質問をいつ選ぶか
 
 480回路で、後から指定される入力に有効なゲートを選びます。通常の32回答を見てから追加質問を選べば **最悪1問**、先に全回路共通の質問を固定するなら **5問** が必要十分です。質問を打ち切る条件と、観測装置の内外を区別できる条件も証明しました。
@@ -76,4 +84,4 @@ Lean の証明、プログラム、文書は、Claude と ChatGPT が書きま�
 
 ## ライセンス
 
-[MIT License](LICENSE)
+[MIT License](LICENSE)。Elliptic Prime Witness に同梱した LANA 由来のコードには [Apache License 2.0](EllipticPrimeWitness/LICENSE-LANA) が適用されます。

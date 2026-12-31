@@ -1,0 +1,4 @@
+'Family.atC_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.signed_power_at_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.negative_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.raw_chain' depends on axioms: [propext, Classical.choice, Quot.sound]

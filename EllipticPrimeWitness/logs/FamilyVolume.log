@@ -1,0 +1,5 @@
+'Family.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.volume_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.family_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.family_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
