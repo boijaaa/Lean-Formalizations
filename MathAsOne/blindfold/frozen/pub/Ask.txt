@@ -1,0 +1,19 @@
+/-- 数を、右端からn桁ならべる。監査の対象ではない -/
+def Ask.digits (b : Nat) : Nat → Nat → List Nat
+  | 0, _ => []
+  | n + 1, x => x % b :: Ask.digits b n (x / b)
+/-- 足し算の答えと、各桁の繰り上がり。桁は右から -/
+def Ask.add (b n x y : Nat) : Nat × List Bool :=
+  let w := (Ask.digits b n x).zip (Ask.digits b n y)
+  (T.value b (T.answer (T.addition b) false w), T.working (T.addition b) false w)
+/-- 引き算の答えと、各桁で借りたか -/
+def Ask.sub (b n x y : Nat) : Nat × List Bool :=
+  let w := (Ask.digits b n x).zip (Ask.digits b n y)
+  (T.value b (T.answer (T.subtraction b) false w), T.working (T.subtraction b) false w)
+/-- x かける j の答えと、各桁の繰り上がり -/
+def Ask.mul (b j n x : Nat) : Nat × List Nat :=
+  let w := Ask.digits b n x
+  (T.value b (T.answer (T.times b j) 0 w), T.working (T.times b j) 0 w)
+/-- 規則Rの、t段目の −w から w まで。黒は# -/
+def Ask.row (R t w : Nat) : String :=
+  String.mk ((List.range (2 * w + 1)).map fun i => if T.cell R t (Int.ofNat i - Int.ofNat w) then '#' else '.')
