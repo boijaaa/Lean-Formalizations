@@ -1,0 +1,29 @@
+{
+ "claude": {
+  "files": 10,
+  "theorems": 791,
+  "try": 44,
+  "limit": 74,
+  "words": 33410,
+  "definitions": 326,
+  "promises": 38
+ },
+ "gpt": {
+  "files": 107,
+  "theorems": 996,
+  "try": 19,
+  "limit": 96,
+  "words": 31296,
+  "definitions": 572,
+  "promises": 71
+ },
+ "all": {
+  "files": 117,
+  "theorems": 1787,
+  "try": 63,
+  "limit": 170,
+  "words": 64706,
+  "definitions": 898,
+  "promises": 109
+ }
+}
