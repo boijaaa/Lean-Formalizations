@@ -1,0 +1,3 @@
+'Family.Balance.fixed_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.Balance.fixed_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.Balance.single_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

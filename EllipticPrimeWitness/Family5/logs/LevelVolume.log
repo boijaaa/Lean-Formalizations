@@ -1,0 +1,8 @@
+'Family.Level.small_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.Level.pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.Level.single_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.Level.level_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.Level.at_level_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.Level.small_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.Level.fourth_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.Level.through_four' depends on axioms: [propext, Classical.choice, Quot.sound]

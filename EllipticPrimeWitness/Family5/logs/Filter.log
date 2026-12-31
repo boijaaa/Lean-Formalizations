@@ -1,0 +1,3 @@
+'Family.Balance.value_of_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.Balance.table_excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.Balance.orbit_excludes' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -8,7 +8,16 @@
 
 [主定理](EllipticPrimeWitness/Family.lean) · [補助命題](EllipticPrimeWitness/FamilyDetails.lean) · [体積比較](EllipticPrimeWitness/FamilyVolume.lean) · [検証記録と再現手順](EllipticPrimeWitness/README.md) · [再現用 ZIP](EllipticPrimeWitness.zip?raw=true)
 
-再現手順は、リポジトリでは `EllipticPrimeWitness/`、ZIP 展開後は `Family/` から開始します。
+**[第5節の結果](EllipticPrimeWitness/Family5/Family5.md)**　同じ族でレベル $\ell$ を変えた場合を調べました。$w=v_{13}(m)$ とすると、第5節の仮定の下で次の範囲に例外はありません。
+
+| 検証方法 | 対象となる全レベルで成立する範囲 | 添字 $m$ に上限を置かずに成立するレベル |
+|---|---|---|
+| Lean | $w\le4$、または $w\ge5$ かつ $4\ell\ge5\cdot13^{w-3}$ | 5、7、11、17、19、23、37、43、73、89 |
+| Lean・紙上証明・Python と C++ の有限検査 | $w\le7$ | $5\le\ell\le35701$、$\ell\ne13$ の素数3,792個 |
+
+レベルと添字の両方を無制限にした場合は未解決です。[Lean の主定理](EllipticPrimeWitness/Family5/Family5.lean) · [第5節の検証手順](EllipticPrimeWitness/Family5/README.md)
+
+再現手順はリポジトリでは `EllipticPrimeWitness/`、ZIP 展開後は `Family/` から開始します。第5節はその中の `Family5/` で検証します。
 
 ## Aion Intervention　質問をいつ選ぶか
 

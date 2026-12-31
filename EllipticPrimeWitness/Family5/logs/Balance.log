@@ -1,0 +1,5 @@
+'Family.Balance.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.Balance.from_no_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.Balance.restrict_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.Balance.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.Balance.exists_balance' depends on axioms: [propext, Quot.sound]

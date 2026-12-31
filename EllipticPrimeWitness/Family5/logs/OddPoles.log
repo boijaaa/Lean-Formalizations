@@ -1,0 +1,4 @@
+'Family.twist_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.twist_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.pole79' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.pole6007' depends on axioms: [propext, Classical.choice, Quot.sound]
