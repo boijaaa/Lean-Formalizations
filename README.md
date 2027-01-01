@@ -2,6 +2,10 @@
 
 複数の研究で見つかった法則を、元のモデルごとに独立したまま Lean で証明します。研究をまたぐ定理の適用条件と、条件を外すと成立しなくなる例も収録します。
 
+## ProofSelection　証明に必要な確認箇所を選ぶ
+
+[Lean 4.8.0 の小規模ベンチマーク](ProofSelection/)です。反例を見逃さずに検査をどこまで減らせるかを、[全12問](ProofSelection/tasks/)で扱います。[研究記録（解答を含む）](ProofSelection/reference/Study.md)に、定式化と全探索の結果をまとめました。
+
 ## Elliptic Prime Witness　大きさと付値の条件を同じ素数で満たす
 
 [Epistemic Exoskeleton v0.19 の原稿](https://github.com/boijaaa/Epistemic-Exoskeleton/blob/main/experiments/v19_theta_volume/ThetaVolume/Family.md)の第1〜4節を Lean 4.32.0 で形式化しました。13 の倍点族について、必要な大きさと付値の条件を同時に満たす素数が選択外に存在することを証明しました。指定の `Profile` と $j$ 不変量を持つ初期Θデータでは、この素数の存在を仮定せずに体積不等式を導けます。任意の初期Θデータに対する IUT III 系3.12は未証明です。

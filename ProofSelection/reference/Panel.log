@@ -1,0 +1,7 @@
+'Panel.legal223_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Panel.pairs223_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Panel.binary_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Panel.legal_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Panel.constrained_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Panel.invisible' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Panel.witness' depends on axioms: [propext]

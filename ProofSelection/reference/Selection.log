@@ -1,0 +1,5 @@
+'Selection.safe_iff_hits' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Selection.unavoidable' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Selection.deletion' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Selection.after_check' does not depend on any axioms
+'Selection.sufficient_search_iff' depends on axioms: [Classical.choice, propext, Quot.sound]
