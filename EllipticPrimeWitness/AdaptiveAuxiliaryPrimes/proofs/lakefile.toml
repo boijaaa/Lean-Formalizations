@@ -1,0 +1,11 @@
+name = "AdaptiveAuxiliaryPrimes"
+defaultTargets = ["AdaptiveAuxiliaryPrimes"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "81a5d257c8e410db227a6665ed08f64fea08e997"
+
+[[lean_lib]]
+name = "AdaptiveAuxiliaryPrimes"
+roots = ["Iut.Torsion.Identities", "Iut.Torsion.EDS", "Iut.Torsion.Count", "Family", "Layer", "Balance", "Chain", "Forms", "Parity", "Separate", "Equivalent", "OneLevel", "Minimal23", "Exact58193", "CountPairs", "Witness", "Range", "NoCutoff", "Pass", "Level686947", "Adaptive", "Coverage", "Numeric", "FinalDual"]

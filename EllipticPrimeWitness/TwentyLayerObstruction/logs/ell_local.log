@@ -1,0 +1,10 @@
+first split characters mod l^2 at 252293: 5825445371 and 57826312480
+l=252293, u=42049, A=5, j=3938924300275601, l^2: 20/20 pass, split: 0/20, q=3532103, c=14, psi(j)=1796081, psi(13j)=1871505, F(j)^c mod q=3381082
+first split characters mod l^2 at 1117301: 1 and 1
+l=1117301, u=186217, A=5, j=77251385066619881, l^2: 20/20 pass, split: 20/20, q=29049827, c=26, psi(j)=1194156, psi(13j)=7459466, F(j)^c mod q=21350081
+first split characters mod l^2 at 1766057: 1 and 1
+l=1766057, u=294343, A=6, j=2509103303700206759, l^2: 20/20 pass, split: 20/20, q=31789027, c=18, psi(j)=27145769, psi(13j)=13664110, F(j)^c mod q=21486871
+first split characters mod l^2 at 3063569: 1 and 1
+l=3063569, u=510595, A=6, j=7550302256014395995, l^2: 20/20 pass, split: 20/20, q=36762829, c=12, psi(j)=15241815, psi(13j)=30600007, F(j)^c mod q=9598055
+first split characters mod l^2 at 3928577: 1 and 1
+l=3928577, u=654763, A=6, j=12415937377294887059, l^2: 20/20 pass, split: 20/20, q=23571463, c=6, psi(j)=1306616, psi(13j)=14643848, F(j)^c mod q=1481759

@@ -1,0 +1,7 @@
+Before and added counts: 3792 34968
+Rows by number of tests Counter({2: 28743, 1: 10017})
+Exhaustive first-term survivors at q=47 checked by kernel on all residues; period 48.
+Lean source modules verified: 20
+Dependency reports: 85
+Family.Split dependency reports: 19
+All checks passed.

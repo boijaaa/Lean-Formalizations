@@ -1,0 +1,16 @@
+division polynomial identity OK
+2 192
+3 144
+13 2
+checked 5000
+checked 10000
+checked 15000
+checked 20000
+checked 25000
+checked 30000
+checked 35000
+checked 38760 levels
+one observation sufficient 10017
+second used 28743
+two necessary for chosen test (certified subset) 9017
+All entries passed.

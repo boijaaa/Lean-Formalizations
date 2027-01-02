@@ -1,0 +1,43 @@
+Lean release check. Dependencies unchanged from the verified source build use cached objects.
+Version Lean (version 4.32.0, x86_64-unknown-linux-gnu, commit 8c9756b28d64dab099da31a4c09229a9e6a2ef35, Release)
+Checking Witness
+'WitnessBounds.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessBounds.peak_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessBounds.small_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessBounds.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessBounds.variable_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessBounds.through_nineteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessBounds.root_size' depends on axioms: [propext, Quot.sound]
+'WitnessBounds.universal_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessBounds.sufficient_alone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessBounds.last_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessBounds.twenty_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessBounds.triple_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Range
+'Family.Split.rational_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.Split.via_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.Split.through23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.Split.obstruction24' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NoCutoff
+'AdaptiveAuxiliaryPrimes.levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Pass
+'AdaptiveAuxiliaryPrimes.all_stages' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Level686947
+'Family.Split.no686947' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.Split.noBlock686947' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.Split.prime686947' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Adaptive
+'AdaptiveAuxiliaryPrimes.explicit_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdaptiveAuxiliaryPrimes.split_observers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdaptiveAuxiliaryPrimes.real_survivor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Coverage
+'AdaptiveAuxiliaryPrimes.finite_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdaptiveAuxiliaryPrimes.no_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Numeric
+'AdaptiveAuxiliaryPrimes.Numeric.values' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FinalDual
+'AdaptiveAuxiliaryPrimes.Dual.new_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdaptiveAuxiliaryPrimes.Dual.changed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdaptiveAuxiliaryPrimes.Dual.identical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdaptiveAuxiliaryPrimes.Dual.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+All release checks passed.
